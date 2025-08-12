@@ -146,7 +146,7 @@ var CPlants = NewO({
     }),
     oGraveBuster = InheritO(CPlants, {
         EName: "oGraveBuster",
-        CName: "Grave Buster",
+        CName: "咬咬碑",
         width: 99,
         height: 106,
         beAttackedPointR: 70,
@@ -171,8 +171,8 @@ var CPlants = NewO({
             return -30
         },
         InitTrigger: function() {},
-        Tooltip: "Grave Buster eats tombstones.",
-        Produce: 'Grave Buster is used to eat tombstones.<p>Usage: <font color="#FF0000">Single use, only effective on tombstones.</font><br>Feature: <font color="#FF0000">Devours tombstones.</font></p>Despite its scary appearance, Grave Buster wants everyone to know he actually likes kittens, and volunteers at a zombie rehab center in his spare time. "I\'m just doing the right thing," he says.',
+        Tooltip: "咬咬碑会吃掉墓碑。",
+        Produce: '咬咬碑用来吃掉墓碑。<p>使用方法：<font color="#FF0000">单次使用，只对墓碑生效。</font><br>特点：<font color="#FF0000">吞噬墓碑。</font></p>尽管咬咬碑的外表十分吓人，但他想要所有人</font><br>都知道，其实他喜欢小猫咪，而且利用业余时</font><br>间，在一家僵尸康复中心做志愿者。“我只是</font><br>在做正确的事情，”他说。',
         PrivateBirth: function(a) {
             PlayAudio("gravebusterchomp");
             oSym.addTask(420, function(b) {
@@ -184,7 +184,7 @@ var CPlants = NewO({
     }),
     oLawnCleaner = InheritO(CPlants, {
         EName: "oLawnCleaner",
-        CName: "Lawn Mower",
+        CName: "草地剪草机",
         width: 71,
         height: 57,
         beAttackedPointL: 0,
@@ -207,7 +207,7 @@ var CPlants = NewO({
             b.beAttacked && b.Altitude > 0 && (this.canTrigger = 0, this.NormalAttack(this))
         },
         BoomDie: function() {},
-        Tooltip: "The most basic lawn mower.",
+        Tooltip: "最普通的草地剪草机",
         NormalAttack: function(a) {
             PlayAudio(a.AudioArr[0]);
             (function(b, c, k, j, e, g) {
@@ -224,14 +224,14 @@ var CPlants = NewO({
     }),
     oCleaner1 = InheritO(oLawnCleaner, {
         EName: "oCleaner",
-        CName: "Firecracker",
+        CName: "爆竹",
         width: 80,
         height: 80,
         beAttackedPointL: 0,
         beAttackedPointR: 57,
         SunNum: 0,
         PicArr: ["images/interface/BZ.png", "images/Plants/Jalapeno/JalapenoAttack.gif"],
-        Tooltip: "Firecracker",
+        Tooltip: "爆竹",
         AudioArr: ["jalapeno"]
     }),
     oCleaner = InheritO(oCleaner1, {
@@ -272,14 +272,14 @@ var CPlants = NewO({
     }),
     oPoolCleaner = InheritO(oLawnCleaner, {
         EName: "oPoolCleaner",
-        CName: "Pool Cleaner",
+        CName: "池塘清扫车",
         width: 47,
         height: 64,
         beAttackedPointL: 0,
         beAttackedPointR: 47,
         SunNum: 0,
         PicArr: ["images/interface/PoolCleaner.png", "images/interface/PoolCleaner1.png"],
-        Tooltip: "Pool Cleaner",
+        Tooltip: "池塘清扫车",
         AudioArr: ["pool_cleaner"],
         NormalAttack: function(a) {
             PlayAudio(a.AudioArr[0]);
@@ -297,7 +297,7 @@ var CPlants = NewO({
     }),
     oBrains = InheritO(CPlants, {
         EName: "oBrains",
-        CName: "Brain",
+        CName: "脑子",
         width: 32,
         height: 31,
         beAttackedPointL: 0,
@@ -305,7 +305,7 @@ var CPlants = NewO({
         SunNum: 0,
         HP: 1,
         PicArr: ["images/interface/brain.png"],
-        Tooltip: "Delicious brain",
+        Tooltip: "美味的脑子",
         NormalGif: 0,
         InitTrigger: function() {},
         PrivateBirth: function(a) {
@@ -323,7 +323,7 @@ var CPlants = NewO({
     }),
     oStarfruit = InheritO(CPlants, {
         EName: "oStarfruit",
-        CName: "Starfruit",
+        CName: "杨桃",
         width: 77,
         height: 70,
         beAttackedPointR: 57,
@@ -332,8 +332,8 @@ var CPlants = NewO({
             return a[0] ? -17 : -10
         },
         PicArr: ["images/Card/Plants/Starfruit.png", "images/Plants/Starfruit/0.gif", "images/Plants/Starfruit/Starfruit.gif", "images/Plants/Starfruit/Star.gif"],
-        Tooltip: "Shoots stars in five directions",
-        Produce: 'Starfruit can shoot stars in five directions.<p>Damage: <font color="#FF0000">Medium</font><br>Range: <font color="#FF0000">Five directions</font></p>Starfruit: "Hey, buddy, one day I went to the dentist, he said I had four cavities. I counted, I only have one tooth! One tooth with four cavities? How is that possible?"',
+        Tooltip: "向五个方向发射小杨桃",
+        Produce: '杨桃可以向五个方向发射小杨桃。<p>伤害：<font color="#FF0000">中等</font><br>范围：<font color="#FF0000">五个方向</font></p>杨桃：“嘿，哥们，有一天我去看牙医，他说</font><br>我有四个牙洞。我一数，我就只有一颗牙齿！一</font><br>颗牙齿长了四个牙洞？怎么会这样啊？”',
         getTriggerRange: function(e, g, f) {
             var a = this.R,
                 b = GetY(a),
@@ -481,7 +481,7 @@ var CPlants = NewO({
     }),
     oPeashooter = InheritO(CPlants, {
         EName: "oPeashooter",
-        CName: "Peashooter",
+        CName: "豌豆射手",
         width: 71,
         height: 71,
         beAttackedPointR: 51,
@@ -489,8 +489,8 @@ var CPlants = NewO({
         BKind: 0,
         AudioArr: ["splat1", "splat2", "splat3", "plastichit", "shieldhit", "shieldhit2"],
         PicArr: ["images/Card/Plants/Peashooter.png", "images/Plants/Peashooter/0.gif", "images/Plants/Peashooter/Peashooter.gif", "images/Plants/PB00.gif", "images/Plants/PeaBulletHit.gif"],
-        Tooltip: "Shoots peas at enemies",
-        Produce: 'Peashooter, your first line of defense. They attack zombies by shooting peas.<p>Damage: <font color="#FF0000">Medium</font></p>How can a plant grow so fast and shoot so many peas? Peashooter: "Work hard, dedicate yourself, plus a bit of sunshine, fiber, and balanced carbon dioxide, this healthy breakfast makes everything possible."',
+        Tooltip: "向敌人射出豌豆",
+        Produce: '豌豆射手，你的第一道防线。它们通过发射豌</font><br>豆来攻击僵尸。<p>伤害：<font color="#FF0000">中等</font></p>一棵植物，怎么能如此快地生长，并发射如此</font><br>多的豌豆呢？豌豆射手：“努力工作，奉献自</font><br>己，再加上一份阳光，高纤维和氧化碳均衡搭</font><br>配，这种健康早餐让一切成为可能。”',
         PrivateBirth: function(a) {
             a.BulletEle = NewImg(0, a.PicArr[3], "left:" + (a.AttackedLX - 40) + "px;top:" + (a.pixelTop + 3) + "px;visibility:hidden;z-index:" + (a.zIndex + 2))
         },
@@ -523,7 +523,7 @@ var CPlants = NewO({
     }),
     oLotusRoot = InheritO(oPeashooter, {
         EName: "oLotusRoot",
-        CName: "Lotus Rocket",
+        CName: "莲藕火箭炮",
         width: 130,
         height: 114,
         beAttackedPointR: 70,
@@ -534,8 +534,8 @@ var CPlants = NewO({
             return "display:none"
         },
         PicArr: ["images/Card/Plants/LotusRoot.png", "images/Plants/LotusRoot/0.gif", "images/Plants/LotusRoot/Peashooter.gif", "images/Plants/LotusRoot/Missile.png", "images/Plants/LotusRoot/BulletHit.png"],
-        Tooltip: "Fires high-powered rockets, deals heavy damage to warships and submarines",
-        Produce: 'Lotus Rocket can fire high-powered rockets, dealing heavy damage to warships and submarines.<p>Damage: <font color="#FF0000">Very high</font></p>If you ask Lotus Rocket what else it can do besides firing rockets... Well, for that question, you should ask someone with trypophobia."',
+        Tooltip: "发射高火力火箭炮，对军舰和潜水艇造成重创",
+        Produce: '莲藕火箭炮可以发射高火力火箭炮，对军舰和</font><br>潜水艇造成重创。<p>伤害：<font color="#FF0000">极高</font></p>要问莲藕火箭炮除了发射炮弹还能干啥。嗯，</font><br>对于这个问题，你应该去问问密集恐惧症患者</font><br>。”',
         CanGrow: function(c, b, d) {
             var a = b + "_" + d;
             return !(d < 1 || d > 9 || oGd.$LF[b] - 2 || c[0] || c[1] || oGd.$Crater[a] || oGd.$Tombstones[a])
@@ -575,13 +575,13 @@ var CPlants = NewO({
     }),
     oSnowPea = InheritO(oPeashooter, {
         EName: "oSnowPea",
-        CName: "Snow Pea",
+        CName: "寒冰射手",
         SunNum: 175,
         BKind: -1,
         PicArr: ["images/Card/Plants/SnowPea.png", "images/Plants/SnowPea/0.gif", "images/Plants/SnowPea/SnowPea.gif", "images/Plants/PB-10.gif", "images/Plants/PeaBulletHit1.gif"],
         AudioArr: ["frozen", "splat1", "splat2", "splat3", "shieldhit", "shieldhit2", "plastichit"],
-        Tooltip: "Snow Pea deals damage and slows enemies",
-        Produce: 'Snow Pea shoots frozen peas to attack enemies and slow them down.<p>Damage: <font color="#FF0000">Medium, with slowing effect</font></p>People often tell Snow Pea how "cool" he is, or tell him to "stay cool". They tell him to "keep calm". Snow Pea just rolls his eyes. He hears it all.',
+        Tooltip: "寒冰射手可造成伤害, 同时又有减速效果",
+        Produce: '寒冰射手会发射寒冰豌豆来攻击敌人，并具有</font><br>减速效果。<p>伤害：<font color="#FF0000">中等，带有减速效果</font></p>人们经常告诉寒冰射手他是多么“冷酷”，或者</font><br>告诫他要“冷静”。他们叫他要“保持镇静”。寒</font><br>冰射手只是转转他的眼睛。其实他都听见了。',
         NormalAttack: function() {
             var a = this,
                 b = "PB" + Math.random();
@@ -608,11 +608,11 @@ var CPlants = NewO({
     }),
     oSnowRepeater = InheritO(oSnowPea, {
         EName: "oSnowRepeater",
-        CName: "Snow Repeater",
+        CName: "寒冰双发射手",
         SunNum: 250,
         PicArr: ["images/Card/Plants/SnowRepeater.png", "images/Plants/SnowRepeater/0.gif", "images/Plants/SnowRepeater/SnowPea.gif", "images/Plants/PB-10.gif", "images/Plants/PeaBulletHit1.gif"],
-        Tooltip: "Double Snow Pea can fire two slowing bullets",
-        Produce: 'Double Snow Pea can fire two slowing bullets.<p>Damage: <font color="#FF0000">Medium (each)</font><br>Fire rate: <font color="#FF0000">Double</font></p>Double Snow Pea is a shooting enthusiast, always talking about his accuracy. Well, the truth is not quite so.',
+        Tooltip: "双发寒冰射手可以发射两枚带有减速效果的子弹",
+        Produce: '双发寒冰射手可以发射两枚带有减速效果的子弹。<p>伤害：<font color="#FF0000">中等(每颗)</font><br>发射速度：<font color="#FF0000">两倍</font></p>双发寒冰射手是个射击爱好者，他常常会对别</font><br>人提起自己的射击精准度有多高。嗯，虽然事</font><br>实并不是这样。',
         NormalAttack1: oSnowPea.prototype.NormalAttack,
         NormalAttack: function(a) {
             this.NormalAttack1();
@@ -624,15 +624,15 @@ var CPlants = NewO({
     }),
     oRepeater = InheritO(oPeashooter, {
         EName: "oRepeater",
-        CName: "Repeater",
+        CName: "双发射手",
         width: 73,
         height: 71,
         beAttackedPointR: 53,
         SunNum: 200,
         PicArr: ["images/Card/Plants/Repeater.png", "images/Plants/Repeater/0.gif", "images/Plants/Repeater/Repeater.gif", "images/Plants/PB00.gif", "images/Plants/PeaBulletHit.gif"],
         AudioArr: ["splat1", "splat2", "splat3", "plastichit", "shieldhit", "shieldhit2"],
-        Tooltip: "Fires two peas at once",
-        Produce: 'Repeater can fire two peas at once.<p>Damage: <font color="#FF0000">Medium (each)</font><br>Fire rate: <font color="#FF0000">Double</font></p>Repeater is tough, grew up on the streets. He doesn\'t care what anyone thinks, plant or zombie, he shoots peas to keep others away. Actually, he secretly longs for love.',
+        Tooltip: "一次发射两颗豌豆",
+        Produce: '双发射手可以一次发射两颗豌豆<p>伤害：<font color="#FF0000">中等(每颗)</font><br>发射速度：<font color="#FF0000">两倍</font></p>双发射手很凶悍，他是在街头混大的。他不在</font><br>乎任何人的看法，无论是植物还是僵尸，他打</font><br>出豌豆，是为了让别人离他远点。其实呢，双</font><br>发射手一直暗暗地渴望着爱情。',
         NormalAttack1: oPeashooter.prototype.NormalAttack,
         NormalAttack: function(a) {
             this.NormalAttack1();
@@ -644,15 +644,15 @@ var CPlants = NewO({
     }),
     oThreepeater = InheritO(oPeashooter, {
         EName: "oThreepeater",
-        CName: "Threepeater",
+        CName: "三线射手",
         width: 73,
         height: 80,
         beAttackedPointR: 53,
         SunNum: 325,
         PicArr: ["images/Card/Plants/Threepeater.png", "images/Plants/Threepeater/0.gif", "images/Plants/Threepeater/Threepeater.gif", "images/Plants/PB00.gif", "images/Plants/PeaBulletHit.gif", "images/Plants/PeaBulletHit2.gif"],
         AudioArr: ["splat1", "splat2", "splat3", "plastichit", "shieldhit", "shieldhit2"],
-        Tooltip: "Shoots peas in three rows at once",
-        Produce: 'Threepeater can shoot peas in three rows at once.<p>Damage: <font color="#FF0000">Normal (each)</font><br>Range: <font color="#FF0000">Three rows</font></p>Threepeater likes reading, chess, and sitting in the park. He also likes performing, especially modern jazz. "I\'m looking for my other half," he says. His favorite number is 5.',
+        Tooltip: "一次射出三行的豌豆",
+        Produce: '三线射手可以在三条线上同时射出豌豆。<p>伤害：<font color="#FF0000">普通(每颗)</font><br>范围：<font color="#FF0000">三线</font></p>三线射手喜欢读书，下棋和在公园里呆坐。他</font><br>也喜欢演出，特别是现代爵士乐。“我正在寻找</font><br>我生命中的另一半，”他说。三线射手最爱的数</font><br>字是5。',
         getTriggerR: function(a) {
             return [a > 2 ? a - 1 : 1, a < oS.R ? Number(a) + 1 : a]
         },
@@ -708,15 +708,15 @@ var CPlants = NewO({
     }),
     oGatlingPea = InheritO(oPeashooter, {
         EName: "oGatlingPea",
-        CName: "Gatling Pea",
+        CName: "机枪射手",
         width: 88,
         height: 84,
         beAttackedPointR: 68,
         SunNum: 275,
         PicArr: ["images/Card/Plants/GatlingPea.png", "images/Plants/GatlingPea/0.gif", "images/Plants/GatlingPea/GatlingPea.gif", "images/Plants/PB00.gif", "images/Plants/PeaBulletHit.gif"],
         AudioArr: ["splat1", "splat2", "splat3", "plastichit", "shieldhit", "shieldhit2"],
-        Tooltip: "Fires four peas at once<br>",
-        Produce: 'Gatling Pea can fire four peas at once.<p>Damage: <font color="#FF0000">Medium (each)</font><br>Fire rate: <font color="#FF0000">Four times<br>Can be planted on Repeater</font></p>When Gatling announced he was joining the army, his parents worried. "Dear, it\'s too dangerous," they said. Gatling refused to back down, "Life is dangerous," he replied, his eyes shining with steely resolve.',
+        Tooltip: "一次发射四颗豌豆<br>",
+        Produce: '机枪射手可以一次发射四颗豌豆<p>伤害：<font color="#FF0000">中等(每颗)</font><br>发射速度：<font color="#FF0000">四倍<br>可以种在双发射手上</font></p>当加特林宣布他要参军的时候，他的父母很为</font><br>他担心，他们异口同声地对他说：“亲爱的，</font><br>这太危险了。”加特林拒绝让步，“生活就危</font><br>险，”他这样回答着，此时他的眼睛里，正</font><br>闪烁着钢铁般的信念。',
         PrivateBirth: function(c) {
             var b = c.AttackedLX,
                 a = b - 40;
@@ -750,15 +750,15 @@ var CPlants = NewO({
     }),
     oSplitPea = InheritO(oPeashooter, {
         EName: "oSplitPea",
-        CName: "Split Pea",
+        CName: "分裂射手",
         width: 92,
         height: 72,
         beAttackedPointR: 72,
         SunNum: 125,
         PicArr: ["images/Card/Plants/SplitPea.png", "images/Plants/SplitPea/0.gif", "images/Plants/SplitPea/SplitPea.gif", "images/Plants/PB00.gif", "images/Plants/PB01.gif", "images/Plants/PeaBulletHit.gif"],
         AudioArr: ["splat1", "splat2", "splat3", "plastichit", "shieldhit", "shieldhit2"],
-        Tooltip: "Fires peas forward and backward",
-        Produce: 'Split Pea can fire peas in both directions.<p>Damage: <font color="#FF0000">Medium</font><br>Range: <font color="#FF0000">Front and back</font><br>Fire rate: <font color="#FF0000">Normal in front, double in back</font></p>Split Pea: "Yes, I\'m a Gemini. I know, it\'s amazing. But having two heads, or actually, one head and something like a head on my back, really helps with defense on this row."',
+        Tooltip: "前后双向发射豌豆",
+        Produce: '分裂射手，可以向前后两个方向发射豌豆。<p>伤害：<font color="#FF0000">中等</font><br>范围：<font color="#FF0000">前面和后面</font><br>发射速度：<font color="#FF0000">前面为正常速度，后面为两倍速度</font></p>分裂射手：“没错，我就是双子座。我知道，</font><br>这的确很令人惊奇。不过，有两个头，或者实际</font><br>上，长着一个头和一个类似头的东西，在背上，</font><br>对我这条线上的防守帮助很大。',
         GetDX: function() {
             return -55
         },
@@ -824,22 +824,125 @@ var CPlants = NewO({
                     oSym.addTask(1, function(i, m, k, f, q, l, p, n, r, j) {
                         var o, h = GetC(q),
                             g = oZ["getZ" + f](q, l);
-                        p == 0 && j[l + "_" + h] && m != h && (PlayAudio("firepea"), p = 1, k = 40, n = h, m.src = "images/Plants/PB" + p + f + ".gif");
+                        p == 0 && j[l + "_" + h] && n != h && (PlayAudio("firepea"), p = 1, k = 40, n = h, m.src = "images/Plants/PB" + p + f + ".gif");
                         g && g.Altitude == 1 ? (g[{
                             "-1": "getSnowPea",
                             0: "getPea",
                             1: "getFirePea"
                         } [p]](g, k, f), SetStyle(m, {
                             left: r + 28 + "px"
-                        }).src = ["images/Plants/PeaBulletHit.gif", "images/Plants/PeaBulletHit2.gif"][p], oSym.addTask(10, ClearChild, [m])) : (q += o = !f ? 5 : -5) < oS.W && q > 100 ? (m.style.left = (r += o) + "px", oSym.addTask(1, arguments.callee, [i, m, k, f, q, l, p, n, r, j])) : ClearChild(m)
-                    }, [e, $(e), 20, c, d.AttackedLX, d.R, 0, 0, d.AttackedLX - 40, oGd.$Torch])
+                        }).src = ["images/Plants/PeaBulletHit.gif", "images/Plants/PeaBulletHit2.gif"][m], oSym.addTask(10, ClearChild, [m])) : (q += o = !f ? 5 : -5) < oS.W && q > 100 ? (m.style.left = (r += o) + "px", oSym.addTask(1, arguments.callee, [i, m, k, f, q, l, p, n, r, j])) : ClearChild(m)
+                    }, [e, $(e), 20, c, d.AttackedLX, d.R, 0, 0, a, oGd.$Torch])
                 };
             b()
         }
     }),
+    oSunFlower = InheritO(CPlants, {
+        EName: "oSunFlower",
+        CName: "向日葵",
+        width: 73,
+        height: 74,
+        beAttackedPointR: 53,
+        SunNum: 50,
+        PicArr: ["images/Card/Plants/SunFlower.png", "images/Plants/SunFlower/0.gif", "images/Plants/SunFlower/SunFlower1.gif", "images/Plants/SunFlower/SunFlower.gif"],
+        Tooltip: "向日葵，为你生产更多阳光的基础作物。尽可能多地种植吧！",
+        Produce: '向日葵，为你生产额外阳光的经济作物。尝试</font><br>尽可能多种植吧！<p>阳光产量：<font color="#FF0000">中等</font></p>向日葵情不自禁地和着节拍起舞。是什么节拍</font><br>呢？嗨，是大地自己用来提神的爵士节拍，这</font><br>种频率的节拍，只有向日葵才能听到。',
+        BirthStyle: function(c, e, b, a) {
+            var d = b.childNodes[1];
+            d.src = "images/Plants/SunFlower/SunFlower.gif";
+            d.style.clip = "rect(0,auto,74px,0)";
+            d.style.height = "148px";
+            EditEle(b, {
+                id: e
+            }, a, EDPZ)
+        },
+        ChangePosition: function(c, a) {
+            var b = c.childNodes[1];
+            a ? SetStyle(b, {
+                clip: "rect(74px,auto,auto,auto)",
+                top: "-74px"
+            }) : SetStyle(b, {
+                clip: "rect(auto,auto,74px,auto)",
+                top: 0
+            })
+        },
+        PrivateBirth: function(a) {
+            oS.ProduceSun ? oSym.addTask(500, function(d, c, b) {
+                $P[d] && (a.ChangePosition($(d), 1), oSym.addTask(100, function(h, g, f, e) {
+                    $P[h] && (AppearSun(Math.floor(g + Math.random() * 41), f, 50, 0), oSym.addTask(100, function(i) {
+                        $P[i] && a.ChangePosition($(i), 0)
+                    }, [h]), oSym.addTask(2400, e, [h, g, f]))
+                }, [d, c, b, arguments.callee]))
+            }, [a.id, GetX(a.C) - 40, GetY(a.R)]) : a.getHurt = function(f, c, b) {
+                var e = this;
+                switch (c) {
+                    case 0:
+                        var d = e.HP -= b;
+                        !(d % 100) && (AppearSun(Math.floor(GetX(e.C) - 40 + Math.random() * 41), GetY(e.R), 25, 0), oSym.addTask(50, function(h, g) {
+                            AppearSun(Math.floor(GetX(h) - 40 + Math.random() * 41), GetY(g), 25, 0)
+                        }, [e.C, e.R]), d < 1 ? e.Die() : oSym.addTask(50, function(h, g) {
+                            AppearSun(Math.floor(GetX(h) - 40 + Math.random() * 41), GetY(g), 25, 0)
+                        }, [e.C, e.R]));
+                        break;
+                    case 3:
+                        (e.HP -= b) < 1 && e.Die();
+                        break;
+                    default:
+                        e.Die(1)
+                }
+            }
+        },
+        InitTrigger: function() {}
+    }),
+    oTwinSunflower = InheritO(oSunFlower, {
+        EName: "oTwinSunflower",
+        CName: "双胞向日葵",
+        width: 83,
+        height: 84,
+        beAttackedPointR: 63,
+        SunNum: 150,
+        PicArr: ["images/Card/Plants/TwinSunflower.png", "images/Plants/TwinSunflower/0.gif", "images/Plants/TwinSunflower/TwinSunflower1.gif", "images/Plants/TwinSunflower/TwinSunflower.gif"],
+        Tooltip: "双胞向日葵的阳光产量是普通向日葵的两倍<br>",
+        Produce: '双胞向日葵的阳光产量是普通向日葵的两倍。<p>阳光产量：<font color="#FF0000">双倍<br>可以种在普通向日葵上</font></p>这是一个疯狂的夜晚，禁忌的科学技术，让双</font><br>胞向日葵来到了这个世界。电闪雷鸣狂风怒吼</font><br>，都在表示着这个世界对他的拒绝。但是一切</font><br>无济于事，双子向日葵他却仍然活着！',
+        CanGrow: function(c, b, f) {
+            var a = b + "_" + f,
+                d = c[1],
+                e = oS.ArP;
+            return e ? oGd.$LF[b] == 1 ? f > 0 && f < e.ArC[1] && !(oGd.$Crater[a] || oGd.$Tombstones[a] || d) : c[0] && !d : d && d.EName == "oSunFlower" ? 1 : oGd.$LF[b] == 1 ? !(f < 1 || f > 9 || oGd.$Crater[a] || oGd.$Tombstones[a] || d) : c[0] && !d
+        },
+        BirthStyle: function(c, e, b, a) {
+            var d = b.childNodes[1];
+            d.src = "images/Plants/TwinSunflower/TwinSunflower.gif";
+            d.style.clip = "rect(0,auto,84px,0)";
+            d.style.height = "168px";
+            EditEle(b, {
+                id: e
+            }, a, EDPZ)
+        },
+        ChangePosition: function(c, a) {
+            var b = c.childNodes[1];
+            a ? SetStyle(b, {
+                clip: "rect(84px,auto,auto,auto)",
+                top: "-84px"
+            }) : SetStyle(b, {
+                clip: "rect(auto,auto,84px,auto)",
+                top: 0
+            })
+        },
+        PrivateBirth: function(a) {
+            var b = GetX(a.C);
+            oSym.addTask(500, function(f, d, c, e) {
+                $P[f] && (a.ChangePosition($(f), 1), oSym.addTask(100, function(k, h, g, j, i) {
+                    AppearSun(Math.floor(h + Math.random() * 21), j, 50, 0), AppearSun(Math.floor(g + Math.random() * 21), j, 50, 0), oSym.addTask(100, function(l) {
+                        $P[l] && a.ChangePosition($(l), 0)
+                    }, [k]), oSym.addTask(2400, i, [k, h, g, j])
+                }, [f, d, c, e, arguments.callee]))
+            }, [a.id, b - 40, b - 20, GetY(a.R)])
+        }
+    }),
     oPumpkinHead = InheritO(CPlants, {
         EName: "oPumpkinHead",
-        CName: "Pumpkin",
+        CName: "南瓜头",
         width: 97,
         height: 67,
         beAttackedPointL: 15,
@@ -850,8 +953,8 @@ var CPlants = NewO({
         coolTime: 30,
         zIndex: 1,
         PicArr: ["images/Card/Plants/PumpkinHead.png", "images/Plants/PumpkinHead/0.gif", "images/Plants/PumpkinHead/PumpkinHead.gif", "images/Plants/PumpkinHead/PumpkinHead1.gif", "images/Plants/PumpkinHead/PumpkinHead2.gif", "images/Plants/PumpkinHead/pumpkin_damage1.gif", "images/Plants/PumpkinHead/pumpkin_damage2.gif", "images/Plants/PumpkinHead/Pumpkin_back.gif"],
-        Tooltip: "Pumpkin can protect other plants with its shell.",
-        Produce: 'Pumpkin can protect other plants with its shell.<p>Toughness: <font color="#FF0000">High</font><br>Feature: <font color="#FF0000">Can be planted on other plants</font></p>Pumpkin hasn\'t heard from his cousin Renfield lately. Apparently, Renfield is a big star in some... what sport was it... Peggle Master? Pumpkin doesn\'t get it, he just wants to do his job.',
+        Tooltip: "南瓜头，可以用他的外壳保护其他植物。",
+        Produce: '南瓜头，可以用他的外壳保护其他植物。<p>韧性：<font color="#FF0000">高</font><br>特点：<font color="#FF0000">可以种在其他植物上</font></p>南瓜头最近都没收到，关于他表哥刃菲尔德的</font><br>消息。很明显，刃菲尔德是个大明星，是一种……</font><br>叫什么运动来着……的体育明星？佩格跳跳球大</font><br>师？南瓜头反正搞不懂是什么运动，他只想做好</font><br>他自己的工作。',
         CanGrow: function(c, b, d) {
             var a = b + "_" + d;
             return c[2] ? 1 : oGd.$LF[b] == 1 ? !(d < 1 || d > 9 || oGd.$Crater[a] || oGd.$Tombstones[a]) : c[0]
@@ -892,7 +995,7 @@ var CPlants = NewO({
     }),
     oFlowerPot = InheritO(CPlants, {
         EName: "oFlowerPot",
-        CName: "Flower Pot",
+        CName: "花盆",
         width: 72,
         height: 68,
         beAttackedPointR: 52,
@@ -911,20 +1014,20 @@ var CPlants = NewO({
                 a = f < 1 || f > 9;
             return b % 2 ? b < 3 ? !(a || e[1] || e[2] || e[0] || oGd.$Crater[c] || oGd.$Tombstones[c]) : !(a || e[0] || oGd.$Crater[c]) : 0
         },
-        Tooltip: "Allows plants to be planted on rooftops",
-        Produce: 'Flower Pot allows you to plant on rooftops.<p>Feature: <font color="#FF0000">Lets you plant on rooftops</font></p>"I\'m a flower pot for planting plants, but I\'m also a plant. Surprised?"',
+        Tooltip: "可以让植物栽种在屋顶上",
+        Produce: '花盆可以让你在屋顶上种植植物。<p>特点：<font color="#FF0000">允许你在屋顶上种植</font></p>“我是一个让植物栽种的花盆，但我也是一棵</font><br>植物。是不是很意外？',
         InitTrigger: function() {}
     }),
     oCFlowerPot = InheritO(oFlowerPot, {
         EName: "oCFlowerPot",
         PicArr: ["images/Card/Plants/CFlowerPot.png", "images/Plants/FlowerPot/C/0.gif", "images/Plants/FlowerPot/C/CFlowerPot.gif"],
-        Produce: "Allows plants to be planted on ceramic tiles.</font></p>Ceramic Flower Pot, no introduction needed"
+        Produce: "可以让植物栽种在瓷砖地形上。</font></p>青瓷花盆，不需要介绍"
     }),
     oLilyPad = InheritO(oFlowerPot, {
         BookHandBack: 4.9,
         Stature: -1,
         EName: "oLilyPad",
-        CName: "Lily Pad",
+        CName: "莲叶",
         width: 79,
         height: 58,
         beAttackedPointR: 59,
@@ -937,13 +1040,15 @@ var CPlants = NewO({
             var a = b + "_" + d;
             return !(d < 1 || d > 9 || oGd.$LF[b] - 2 || c[0] || c[1] || oGd.$Crater[a] || oGd.$Tombstones[a])
         },
-        Tooltip: "Lily Pad lets you plant non-aquatic plants on water.",
-        Produce: 'Lily Pad lets you plant non-aquatic plants on water.<p>Feature: <font color="#FF0000">Non-aquatic plants can be planted on it<br>Must be planted on water</font></p>Lily Pad never complains, nor does it care what happens. Plants grow on it, and it says nothing. Does it have any surprising thoughts or terrible secrets? No one knows. Lily Pad keeps it all inside.',
-        // ...existing code...
+        Tooltip: "莲叶可以让你在它上面种植非水生植物。",
+        Produce: '莲叶可以让你种植非水生植物在它上面。<p>特点：<font color="#FF0000">非水生植物可以种植在它上面<br>必须种植在水面</font></p>莲叶从不抱怨，它也从来不想知道发生了什么</font><br>事。在它身上种植物，它也不会说什么。难道</font><br>，它有什么惊奇想法或者可怕的秘密？没人</font><br>知道。莲叶把这些都埋藏在心底。'
+    }),
+    oLilyPad1 = InheritO(oLilyPad, {
+        EName: "oLilyPad1"
     }),
     oPotatoMine = InheritO(CPlants, {
         EName: "oPotatoMine",
-        CName: "Potato Mine",
+        CName: "土豆雷",
         width: 75,
         height: 55,
         beAttackedPointR: 55,
@@ -957,8 +1062,8 @@ var CPlants = NewO({
             return d ? oGd.$LF[b] == 1 ? e > 0 && e < d.ArC[1] && !(oGd.$Crater[a] || oGd.$Tombstones[a] || c[1]) : c[0] && !c[1] : oGd.$LF[b] == 1 ? !(e < 1 || e > 9 || oGd.$Crater[a] || oGd.$Tombstones[a] || c[1]) : c[0] && !c[1]
         },
         PicArr: ["images/Card/Plants/PotatoMine.png", "images/Plants/PotatoMine/0.gif", "images/Plants/PotatoMine/PotatoMine.gif", "images/Plants/PotatoMine/PotatoMineNotReady.gif", "images/Plants/PotatoMine/PotatoMine_mashed.gif", "images/Plants/PotatoMine/ExplosionSpudow.gif"],
-        Tooltip: "Explodes on contact with enemies<br>Needs time to arm",
-        Produce: 'Potato Mine is powerful, but needs time to arm itself. Plant them in the path of zombies, and they will explode on contact.<p>Damage: <font color="FF0000">Huge</font><br>Range: <font color="#FF0000">All zombies in a small area</font><br>Usage: <font color="#FF0000">Single use, needs arming time.</font></p>Some say Potato Mine is lazy because he leaves everything to the last minute. Potato Mine doesn\'t care, he\'s busy thinking about his investment strategy.',
+        Tooltip: "敌人接触后爆炸<br>需要时间安放",
+        Produce: '土豆雷具有强大的威力，但是他们需要点时间</font><br>来武装自己。你应把他们种在僵尸前进的路上</font><br>，当他们一被接触就会发生爆炸。<p>伤害：<font color="FF0000">巨大</font><br>范围：<font color="#FF0000">一个小区域内的所有僵尸</font><br>使用方法：<font color="#FF0000">单独使用，需要一定准备时间。</font></p>一些人说土豆雷很懒，因为他总是把所有事情</font><br>留到最后。土豆雷才没空理他们，他正忙着考</font><br>虑他的投资战略呢。',
         Status: 0,
         AudioArr: ["potato_mine"],
         canTrigger: 0,
@@ -1021,15 +1126,15 @@ var CPlants = NewO({
     }),
     oTorchwood = InheritO(CPlants, {
         EName: "oTorchwood",
-        CName: "Torchwood",
+        CName: "火炬树桩",
         width: 73,
         height: 83,
         beAttackedPointR: 53,
         SunNum: 175,
         PicArr: ["images/Card/Plants/Torchwood.png", "images/Plants/Torchwood/0.gif", "images/Plants/Torchwood/Torchwood.gif", "images/Plants/PB00.gif", "images/Plants/PB01.gif", "images/Plants/PB10.gif", "images/Plants/PB11.gif", "images/Plants/Torchwood/SputteringFire.gif"],
         AudioArr: ["firepea", "ignite", "ignite2"],
-        Tooltip: "Torchwood can turn the peas that pass through it into fireballs, doubling the damage of the peas.",
-        Produce: 'Torchwood can turn the peas that pass through it into fireballs, dealing double damage. Fireballs will also splash damage to nearby zombies.</font><br>Everyone likes and respects Torchwood. They admire his honesty, steadfast friendship, and ability to enhance pea damage.</font><br>But he has his secret: he can\'t read!',
+        Tooltip: "火炬树桩可以把穿过他的豌豆变成火球，让豌豆造成两倍伤害。",
+        Produce: '火炬树桩可以把穿过他的豌豆变成火球，造成</font><br>两倍伤害。<p>特点：<font color="#FF0000">让穿过他的火球造成两倍伤害。火球也</font><br>会对附近僵尸</font><br>造成溅射伤害</font></p>每个人都喜欢并敬重火炬树桩。他们喜欢他的</font><br>诚实和坚贞的友谊，以及增强豌豆伤害的能力。</font><br>但他也有自己的秘密：他不识字！',
         PrivateBirth: function(c) {
             var a = c.R,
                 b = c.C;
@@ -1069,7 +1174,7 @@ var CPlants = NewO({
     }),
     oWallNut = InheritO(CPlants, {
         EName: "oWallNut",
-        CName: "Wall Nut",
+        CName: "坚果墙",
         width: 65,
         height: 73,
         beAttackedPointR: 45,
@@ -1077,8 +1182,8 @@ var CPlants = NewO({
         coolTime: 15.5,
         HP: 4e3,
         PicArr: ["images/Card/Plants/WallNut.png", "images/Plants/WallNut/0.gif", "images/Plants/WallNut/WallNut.gif", "images/Plants/WallNut/Wallnut_cracked1.gif", "images/Plants/WallNut/Wallnut_cracked2.gif"],
-        Tooltip: "Wall Nut has a hard shell that can protect other plants.",
-        Produce: 'Wall Nut has a hard shell that can protect other plants.<p>Toughness: <font color="FF0000">High</font></p>Wall Nut: "People want to know, what does it feel like to be constantly gnawed on by zombies? They don\'t know, my limited senses only allow me to feel a numbness, like a relaxing back massage."',
+        Tooltip: "坚果墙拥有足以保护其它植物的坚硬外壳。",
+        Produce: '坚果墙拥有足以让你用来保护其它植物的坚硬</font><br>外壳。<p>韧性：<font color="FF0000">高</font></p>坚果墙：“人们想知道，经常被僵尸啃的感觉</font><br>怎样？他们不知道，我有限的感官，只能让我</font><br>感到一种麻麻的感觉，像是，令人放松的背部按摩。”',
         CanGrow: function(c, b, f) {
             var a = b + "_" + f,
                 d = c[1],
@@ -1095,7 +1200,7 @@ var CPlants = NewO({
     }),
     oLing = InheritO(oWallNut, {
         EName: "oLing",
-        CName: "Ling",
+        CName: "南湖菱",
         width: 90,
         height: 72,
         beAttackedPointL: 15,
@@ -1106,8 +1211,12 @@ var CPlants = NewO({
             return "display:none"
         },
         PicArr: ["images/Card/Plants/Ling.png", "images/Plants/Ling/0.gif", "images/Plants/Ling/Ling.gif"],
-        Tooltip: "Ling is the first obstacle in the water",
-        Produce: 'Ling is the first obstacle in the water.<p>Toughness: <font color="FF0000">High</font></p>Look, what a big cashew! Today, someone said this to Ling, but he doesn\'t care. Ling only thinks about one thing every day: "If Emperor Qianlong hadn\'t opened his golden mouth back then, could I have used my horns to stab zombies?!"',
+        Tooltip: "南湖菱是水中的第一道障碍物",
+        Produce: '南湖菱是水中的第一道障碍物。<p>韧性：<font color="FF0000">高</font></p>瞧，多大一个腰果呀，今天又有人对南湖菱这</font><br>么说道，可他并不在乎。南湖菱脑袋里每天只</font><br>想一件事"如果当年乾隆没开金口，我不就能用</font><br>角去刺僵尸了？！"',
+        CanGrow: function(c, b, d) {
+            var a = b + "_" + d;
+            return !(d < 1 || d > 9 || oGd.$LF[b] - 2 || c[0] || c[1] || oGd.$Crater[a] || oGd.$Tombstones[a])
+        },
         getHurt: function(e, b, a) {
             var c = this,
                 d = $(c.id).childNodes[1];
@@ -1116,7 +1225,7 @@ var CPlants = NewO({
     }),
     oNutBowling = InheritO(CPlants, {
         EName: "oNutBowling",
-        CName: "Nut Bowling",
+        CName: "坚果保龄球",
         width: 71,
         height: 71,
         beAttackedPointL: 10,
@@ -1201,7 +1310,7 @@ var CPlants = NewO({
     }),
     oHugeNutBowling = InheritO(oNutBowling, {
         EName: "oHugeNutBowling",
-        CName: "Giant Nut Bowling",
+        CName: "巨型坚果保龄球",
         width: 142,
         height: 142,
         beAttackedPointL: 5,
@@ -1229,7 +1338,7 @@ var CPlants = NewO({
     }),
     oBoomNutBowling = InheritO(oNutBowling, {
         EName: "oBoomNutBowling",
-        CName: "Exploding Nut",
+        CName: "爆炸坚果",
         PicArr: ["images/Card/Plants/BoomWallNut.png", "images/Plants/WallNut/1.gif", "images/Plants/WallNut/BoomWallNutRoll.gif", "images/Plants/CherryBomb/Boom.gif"],
         AudioArr: ["cherrybomb", "bowling"],
         PrivateBirth: function(a) {
@@ -1260,7 +1369,7 @@ var CPlants = NewO({
                         left: "-50px",
                         top: "-30px"
                     });
-                    oSym.addTask(220, ClearChild, [m])
+                    oSym.addTask(65, ClearChild, [m])
                 } else {
                     b > q ? s.Die() : (l = GetC(s.pixelRight += 2), s.AttackedLX = b += 2, s.AttackedRX = c += 2, SetStyle(m, {
                         left: (s.pixelLeft += 2) + "px"
@@ -1275,7 +1384,7 @@ var CPlants = NewO({
     }),
     oTallNut = InheritO(oWallNut, {
         EName: "oTallNut",
-        CName: "Tall Nut",
+        CName: "高坚果",
         width: 83,
         height: 119,
         beAttackedPointR: 63,
@@ -1283,8 +1392,8 @@ var CPlants = NewO({
         HP: 8e3,
         coolTime: 24.5,
         PicArr: ["images/Card/Plants/TallNut.png", "images/Plants/TallNut/0.gif", "images/Plants/TallNut/TallNut.gif", "images/Plants/TallNut/TallnutCracked1.gif", "images/Plants/TallNut/TallnutCracked2.gif"],
-        Tooltip: "A solid barrier that cannot be skipped",
-        Produce: 'Tall Nut is a heavy-duty barrier plant that cannot be skipped.<p>Toughness: <font color="#FF0000">Very high</font><br>Special: <font color="#FF0000">Cannot be crossed or skipped</font></p>People wonder if Wall Nut and Tall Nut are in competition. Tall Nut laughs heartily in a baritone voice. "Is there a competition between us? We are buddies. Do you know what Wall Nut did for me..." Tall Nut\'s voice trails off, and he smirks slyly."',
+        Tooltip: "不会被跳过的坚实壁垒",
+        Produce: '高坚果是重型壁垒植物，而且不会被跳过。<p>韧性：<font color="#FF0000">非常高</font><br>特殊：<font color="#FF0000">不会被跨过或越过</font></p>人们想知道，坚果墙和高坚果是否在竞争。高</font><br>坚果以男中音的声调大声笑了。“我们之间怎么</font><br>会存在竞争关系？我们是哥们儿。你知道坚果墙</font><br>为我做了什么吗……”高坚果的声音越来越小，</font><br>他狡黠地笑着。”',
         CanGrow: function(c, b, f) {
             var a = b + "_" + f,
                 d = c[1],
@@ -1300,7 +1409,7 @@ var CPlants = NewO({
     }),
     oTenManNut = InheritO(CPlants, {
         EName: "oTenManNut",
-        CName: "Vine Nut",
+        CName: "藤蔓坚果",
         width: 155,
         height: 130,
         beAttackedPointL: 63,
@@ -1312,8 +1421,8 @@ var CPlants = NewO({
         PicArr: ["images/Card/Plants/TenManNut.png", "images/Plants/TenManNut/0.gif", "images/Plants/TenManNut/Spikeweed.gif"],
         Attack: 40,
         ArZ: {},
-        Tooltip: "Can attack zombies at close range",
-        Produce: 'Can attack zombies at close range<p>Damage: <font color="#FF0000">Normal</font><br>Strength: <font color="#FF0000">Very high</font></p>There have been rumors about the special relationship between Tall Nut and Nut, which spread until Tall Nut found his vine, and the rumors disappeared.',
+        Tooltip: "能近距离攻击僵尸",
+        Produce: '能近距离攻击僵尸<p>伤害：<font color="#FF0000">普通</font><br>强度：<font color="#FF0000">非常高</font></p>大家一直在质疑高坚果和坚果的特殊关系，直</font><br>到高坚果找到了属于他的藤蔓，这种谣言才不</font><br>攻自散。',
         getHurt: function(f, c, b) {
             var e = this,
                 d, a = $(e.id).childNodes[1];
@@ -1359,7 +1468,7 @@ var CPlants = NewO({
     }),
     oCherryBomb = InheritO(CPlants, {
         EName: "oCherryBomb",
-        CName: "Cherry Bomb",
+        CName: "樱桃炸弹",
         width: 112,
         height: 81,
         beAttackedPointR: 92,
@@ -1367,8 +1476,8 @@ var CPlants = NewO({
         coolTime: 20,
         PicArr: ["images/Card/Plants/CherryBomb.png", "images/Plants/CherryBomb/0.gif", "images/Plants/CherryBomb/CherryBomb.gif", "images/Plants/CherryBomb/Boom.gif" + $Random],
         AudioArr: ["cherrybomb"],
-        Tooltip: "Explodes on contact with enemies",
-        Produce: 'Cherry Bomb can explode on contact with enemies, dealing massive damage to all zombies in a small area. It is a single-use item that requires arming time. Some say Potato Mine is lazy because he leaves everything to the last minute. Potato Mine doesn\'t care, he\'s busy thinking about his investment strategy.',
+        Tooltip: "炸掉一定区域内的所有僵尸",
+        Produce: '樱桃炸弹，能炸掉一定区域内所有僵尸。他们</font><br>一种下就会立刻引爆。所以请把他们种在僵尸</font><br>们的身边。<p>伤害：<font color="#FF0000">巨大</font><br>范围：<font color="#FF0000">一个中等区域内的所有僵尸</font><br>使用方法：<font color="#FF0000">单独使用，立即爆炸</font></p>“我要‘爆’开了。”樱桃一号说。“不，我们是</font><br>‘炸’开了！”它哥哥樱桃二号说。经过激烈的商</font><br>议之后，他们才统一“爆炸这个说法。”',
         InitTrigger: function() {},
         getHurt: function() {},
         PrivateBirth: function(a) {
@@ -1391,7 +1500,7 @@ var CPlants = NewO({
                     } while (g++ < e);
                     c.Die(1);
                     EditEle(f.childNodes[1], {
-                        src: "images/Plants/CherryBomb/Boom.gif"
+                        src: c.PicArr[3] + Math.random()
                     }, {
                         width: "213px",
                         height: "196px",
@@ -1405,15 +1514,15 @@ var CPlants = NewO({
     }),
     oJalapeno = InheritO(oCherryBomb, {
         EName: "oJalapeno",
-        CName: "Jalapeno",
+        CName: "火爆辣椒",
         width: 68,
         height: 89,
         SunNum: 125,
         beAttackedPointR: 48,
         PicArr: ["images/Card/Plants/Jalapeno.png", "images/Plants/Jalapeno/0.gif", "images/Plants/Jalapeno/Jalapeno.gif", "images/Plants/Jalapeno/JalapenoAttack.gif"],
         AudioArr: ["jalapeno"],
-        Tooltip: "Eliminates all enemies in a lane",
-        Produce: 'Jalapeno can destroy all zombies in a lane. It is a single-use item that takes effect immediately. "Ga ga ga ga ga ga ga!!!" said Jalapeno. He won\'t explode yet, it\'s not time, but soon, oh, soon, it will come. He knows, he feels it, he has been waiting his whole life for this moment!',
+        Tooltip: "消灭整行的敌人",
+        Produce: '火爆辣椒可以摧毁一整条线上的敌人。<p>伤害：<font color="#FF0000">极高</font><br>范围：<font color="#FF0000">整条线上的僵尸</font><br>用法：<font color="#FF0000">单独使用，立即生效</font></p>“嘎嘎嘎嘎嘎嘎嘎！！！”火爆辣椒说。他现在</font><br>不会爆炸，还不到时候，不过快了，喔~，快了快</font><br>了，快来了。他知道，他感受到了，他一生都是</font><br>在等待这个时刻！',
         PrivateBirth: function(a) {
             oSym.addTask(40, function(j) {
                 var h = $P[j];
@@ -1450,7 +1559,7 @@ var CPlants = NewO({
     }),
     oSpikeweed = InheritO(CPlants, {
         EName: "oSpikeweed",
-        CName: "Spikeweed",
+        CName: "地刺",
         width: 85,
         height: 35,
         beAttackedPointL: 10,
@@ -1461,8 +1570,8 @@ var CPlants = NewO({
         PicArr: ["images/Card/Plants/Spikeweed.png", "images/Plants/Spikeweed/0.gif", "images/Plants/Spikeweed/Spikeweed.gif"],
         Attack: 20,
         ArZ: {},
-        Tooltip: "Pierces tires, and can also harm zombies walking on it",
-        Produce: 'Spikeweed can pierce tires, and deal damage to zombies that step on it<p>Damage: <font color="#FF0000">Normal</font><br>Range: <font color="#FF0000">All zombies that step on it</font><br>Feature: <font color="#FF0000">Cannot be eaten by zombies</font></p>Spikeweed is obsessed with ice hockey. He has a season ticket for a private box. He always pays attention to his favorite players, and he consistently cleans the ice rink after the game. But there is one problem: he is afraid of ice hockey.',
+        Tooltip: "扎破轮胎, 也能伤害走在上面的僵尸",
+        Produce: '地刺可以扎破轮胎，并对踩到他的僵尸造成伤</font><br>害<p>伤害：<font color="#FF0000">普通</font><br>范围：<font color="#FF0000">所有踩到他的僵尸</font><br>特点：<font color="#FF0000">不会被僵尸吃掉</font></p>地刺痴迷冰球，他买了包厢的季票。他一直关</font><br>注着他喜欢的球员，他也始终如一的在赛后清理</font><br>冰球场。但只有一个问题：他害怕冰球。',
         CanGrow: function(c, b, e) {
             var a = b + "_" + e,
                 d = oS.ArP;
@@ -1510,7 +1619,7 @@ var CPlants = NewO({
     }),
     oSpikerock = InheritO(oSpikeweed, {
         EName: "oSpikerock",
-        CName: "Spikerock",
+        CName: "地刺王",
         width: 84,
         height: 43,
         beAttackedPointL: 10,
@@ -1518,8 +1627,8 @@ var CPlants = NewO({
         SunNum: 125,
         PicArr: ["images/Card/Plants/Spikerock.png", "images/Plants/Spikerock/0.gif", "images/Plants/Spikerock/Spikerock.gif", "images/Plants/Spikerock/2.gif", "images/Plants/Spikerock/3.gif"],
         Attack: 40,
-        Tooltip: "Can pierce multiple tires, and harm zombies walking over it",
-        Produce: 'Spikerock can pierce multiple tires, and deal damage to zombies that step on it.<p><font color="#FF0000">Can be planted on Spikeweed</font></p>Spikerock just returned from a trip to Europe. He had a great time and met many interesting people. He was amazed to learn that they built such a large museum and had so many paintings. This was a big eye-opener for him.',
+        Tooltip: "能扎破多个轮胎, 并伤害经过上面的僵尸",
+        Produce: '地刺王可以扎破多个轮胎，并对踩到他的僵尸</font><br>造成伤害。<p><font color="#FF0000">可以种植在地刺上</font></p>地刺王刚刚从欧洲旅行回来。他玩的很高兴，</font><br>也认识了很多有趣的人。这些都真的拓展了他</font><br>视野——他从来不知道，他们建造了这么大博</font><br>物馆，有这么多的画作。这对他说太惊奇了。',
         CanGrow: function(c, b, e) {
             var a = b + "_" + e,
                 d = oS.ArP;
@@ -1552,15 +1661,21 @@ var CPlants = NewO({
     }),
     oGarlic = InheritO(CPlants, {
         EName: "oGarlic",
-        CName: "Garlic",
+        CName: "大蒜",
         width: 60,
         height: 59,
         beAttackedPointR: 40,
         SunNum: 50,
         HP: 400,
         PicArr: ["images/Card/Plants/Garlic.png", "images/Plants/Garlic/0.gif", "images/Plants/Garlic/Garlic.gif", "images/Plants/Garlic/Garlic_body2.gif", "images/Plants/Garlic/Garlic_body3.gif"],
-        Tooltip: "Repels zombies, causing them to change lanes",
-        Produce: 'Garlic can cause zombies to change their marching route.<p>Range: <font color="#FF0000">Close contact</font><br>Feature: <font color="#FF0000">Changes the marching route of zombies</font></p>Garlic: "Hey, guys! Hey, what\'s going on? Who is it? Hey! Did you see that thing? What thing? Wow! It\'s a lion!" Well, Garlic is sure that this will make him very excited.',
+        Tooltip: "将僵尸赶到其它的横行",
+        Produce: '大蒜可以让僵尸改变前进的路线。<p>范围：<font color="#FF0000">近距离接触</font><br>特点：<font color="#FF0000">改变僵尸的前进路线</font></p>路线转向，这不仅仅是大蒜的专业，更是他</font><br>的热情所在。他在布鲁塞尔大学里，获得了转向</font><br>学的博士学位。他能把路线向量和反击阵列，讲</font><br>上一整天。他甚至会把家里的东西，推到街上去</font><br>。不知道为啥，他老婆还可以忍受这些。',
+        CanGrow: function(c, b, f) {
+            var a = b + "_" + f,
+                d = c[1],
+                e = oS.ArP;
+            return e ? oGd.$LF[b] == 1 ? f > 0 && f < e.ArC[1] && !(oGd.$Crater[a] || oGd.$Tombstones[a] || d) : c[0] && !d : d && d.EName == "oGarlic" ? 1 : oGd.$LF[b] == 1 ? !(f < 1 || f > 9 || oGd.$Crater[a] || oGd.$Tombstones[a] || d) : c[0] && !d
+        },
         InitTrigger: function() {},
         HurtStatus: 0,
         getHurt: function(e, b, a) {
@@ -1573,15 +1688,15 @@ var CPlants = NewO({
     }),
     oSquash = InheritO(CPlants, {
         EName: "oSquash",
-        CName: "Squash",
+        CName: "窝瓜",
         width: 100,
         height: 226,
         beAttackedPointR: 67,
         SunNum: 50,
         PicArr: ["images/Card/Plants/Squash.png", "images/Plants/Squash/0.gif", "images/Plants/Squash/Squash.gif", "images/Plants/Squash/SquashAttack.gif", "images/Plants/Squash/SquashL.png", "images/Plants/Squash/SquashR.png"],
         AudioArr: ["squash_hmm", "gargantuar_thump"],
-        Tooltip: "Squashes approaching zombies",
-        Produce: 'Squash can flatten the first zombie that approaches it.<p>Damage: <font color="#FF0000">Very high</font><br>Range: <font color="#FF0000">Short, covers all zombies it squashes.</font><br>Usage: <font color="#FF0000">Single use</font></p>"I\'m ready!" Squash shouts, "Let\'s do it!! Count me in! No one is better than me! I\'m the one you need! Come on! What are you waiting for?"',
+        Tooltip: "压扁接近的僵尸",
+        Produce: '窝瓜会压扁第一个接近它的僵尸。<p>伤害：<font color="#FF0000">极高</font><br>范围：<font color="#FF0000">短，覆盖所有它压到的僵尸。</font><br>用法：<font color="#FF0000">单独使用</font></p>“我准备好了！”窝瓜大吼道，“干吧！！算我</font><br>一份！没人比我厉害！我就是你要的人！来啊！</font><br>等啥啊？要的就是这个！”',
         GetDY: function(b, c, a) {
             return a[0] ? -21 : -10
         },
@@ -1627,15 +1742,15 @@ var CPlants = NewO({
     }),
     oChomper = InheritO(CPlants, {
         EName: "oChomper",
-        CName: "Chomper",
+        CName: "大嘴花",
         width: 130,
         height: 114,
         beAttackedPointR: 70,
         SunNum: 150,
         AudioArr: ["bigchomp"],
         PicArr: ["images/Card/Plants/Chomper.png", "images/Plants/Chomper/0.gif", "images/Plants/Chomper/Chomper.gif", "images/Plants/Chomper/ChomperAttack.gif", "images/Plants/Chomper/ChomperDigest.gif"],
-        Tooltip: "Can swallow a zombie whole, but is very vulnerable while digesting",
-        Produce: 'Chomper can swallow a whole zombie, but they are very vulnerable while digesting.<p>Damage: <font color="#FF0000">Huge</font><br>Range: <font color="#FF0000">Very close</font><br>Feature: <font color="#FF0000">Long digestion time</font></p>Chomper could have been a star in the "Terrifying Little Shop" show, but his manager squeezed too much money from him, so he couldn\'t go. Despite this, Chomper has no complaints, he just said it was part of the deal.',
+        Tooltip: "能一口气吞下一只僵尸, 但处于咀嚼状态中十分脆弱",
+        Produce: '大嘴花可以一口吞掉一整只僵尸，但是他们消</font><br>化僵尸的时候很脆弱。<p>伤害：<font color="#FF0000">巨大</font><br>范围：<font color="#FF0000">非常近</font><br>特点：<font color="#FF0000">消化时间很长</font></p>大嘴花几乎可以去“恐怖小店”，来表演它的绝</font><br>技了，不过他的经纪人压榨了他太多的钱，所</font><br>以他没去成。尽管如此，大嘴花没有怨言，只</font><br>说了句这只是交易的一部分。',
         GetDX: function() {
             return -40
         },
@@ -1673,11 +1788,11 @@ var CPlants = NewO({
     }),
     oBigChomper = InheritO(oChomper, {
         EName: "oBigChomper",
-        CName: "Super Chomper",
+        CName: "超级大嘴花",
         coolTime: 15,
         PicArr: ["images/Card/Plants/BigChomper.png", "images/Plants/BigChomper/0.gif", "images/Plants/BigChomper/Chomper.gif", "images/Plants/BigChomper/ChomperAttack.gif", "images/Plants/BigChomper/ChomperDigest.gif"],
-        Tooltip: "Super Chomper can swallow a zombie whole, and its chewing speed is 50% faster than the regular Chomper",
-        Produce: 'Super Chomper can swallow a zombie whole, and its chewing speed is 50% faster than the regular Chomper.<p>Damage: <font color="#FF0000">Huge</font><br>Range: <font color="#FF0000">Very close</font><br>Feature: <font color="#FF0000">Shorter chewing time</font></p>Super Chomper was a regular on the TV show "Super Eater", but he was kicked off the show because his presence directly affected the audience\'s appetite and the show\'s ratings. There was no other way, to make a living, he had to start the zombie-eating business.',
+        Tooltip: "超级大嘴花能一口气吞下一只僵尸, 并且咀嚼速度是普通大嘴花的50%",
+        Produce: '超级大嘴花能一口气吞下一只僵尸, 并且咀嚼速</font><br>度是普通大嘴花的50%。<p>伤害：<font color="#FF0000">巨大</font><br>范围：<font color="#FF0000">非常近</font><br>特点：<font color="#FF0000">咀嚼时间短</font></p>超级大嘴花曾经是电视节目“超级大胃王”节</font><br>目的常客，但后来他被踢出了节目组，原因是</font><br>它的存在直接影响到观众的饮食量和节目收视</font><br>率。没办法，为了糊口他只得干起吞食僵尸行</font><br>动。',
         NormalAttack: function(a, b) {
             $(a).childNodes[1].src = "images/Plants/BigChomper/ChomperAttack.gif" + $Random + Math.random();
             oSym.addTask(70, function(c, d) {
@@ -1698,7 +1813,7 @@ var CPlants = NewO({
     }),
     oFumeShroom = InheritO(CPlants, {
         EName: "oFumeShroom",
-        CName: "Fume Shroom",
+        CName: "大喷菇",
         width: 100,
         height: 88,
         beAttackedPointR: 80,
@@ -1708,8 +1823,8 @@ var CPlants = NewO({
         night: true,
         PicArr: ["images/Card/Plants/FumeShroom.png", "images/Plants/FumeShroom/0.gif", "images/Plants/FumeShroom/FumeShroom.gif", "images/Plants/FumeShroom/FumeShroomSleep.gif", "images/Plants/FumeShroom/FumeShroomAttack.gif", "images/Plants/FumeShroom/FumeShroomBullet.gif"],
         AudioArr: ["fume"],
-        Tooltip: "Sprays a gas that can penetrate through wire mesh doors",
-        Produce: 'The gas sprayed by Fume Shroom can penetrate through wire mesh doors.<p>Damage: <font color="#FF0000">Normal, can penetrate wire mesh doors</font><br>Range: <font color="#FF0000">All zombies in the gas<br>Sleeps during the day</font></p>"I used to have a dead-end job, producing yeast spores for a bakery," said Fume Shroom. "Then Little Shroom, God bless him, told me about this opportunity to spray and kill zombies. Now I feel completely different."',
+        Tooltip: "喷射可以穿过门板的气液",
+        Produce: '大喷菇喷出的臭气可以穿透铁丝网门。<p>伤害：<font color="#FF0000">普通，可穿透铁丝网门</font><br>范围：<font color="#FF0000">臭气中的所有僵尸<br>白天睡觉</font></p>“我以前那份没前途的工作，是为一个面包房</font><br>生产酵母孢，”大喷菇说。“然后小喷菇，上帝</font><br>保佑它，告诉了我这个喷杀僵尸的机会。现在</font><br>我真觉得自己完全不同了。”',
         GetDY: function(b, c, a) {
             return a[0] ? -18 : -10
         },
@@ -1764,10 +1879,10 @@ var CPlants = NewO({
     }),
     oIceFumeShroom = InheritO(oFumeShroom, {
         EName: "oIceFumeShroom",
-        CName: "Ice Fume Shroom",
+        CName: "寒冰大喷菇",
         PicArr: ["images/Card/Plants/FumeShroom.png", "images/Plants/FumeShroom/0.gif", "images/Plants/FumeShroom/FumeShroom.gif", "images/Plants/FumeShroom/FumeShroomSleep.gif", "images/Plants/FumeShroom/FumeShroomAttack.gif", "images/Plants/FumeShroom/FumeShroomBullet.gif"],
-        Tooltip: "Sprays a gas that can penetrate through wire mesh doors",
-        Produce: 'The gas sprayed by Fume Shroom can penetrate through wire mesh doors.<p>Damage: <font color="#FF0000">Normal, can penetrate wire mesh doors</font><br>Range: <font color="#FF0000">All zombies in the gas<br>Sleeps during the day</font></p>"I used to have a dead-end job, producing yeast spores for a bakery," said Fume Shroom. "Then Little Shroom, God bless him, told me about this opportunity to spray and kill zombies. Now I feel completely different."',
+        Tooltip: "喷射可以穿过门板的气液",
+        Produce: '大喷菇喷出的臭气可以穿透铁丝网门。<p>伤害：<font color="#FF0000">普通，可穿透铁丝网门</font><br>范围：<font color="#FF0000">臭气中的所有僵尸<br>白天睡觉</font></p>“我以前那份没前途的工作，是为一个面包房</font><br>生产酵母孢，”大喷菇说。“然后小喷菇，上帝</font><br>保佑它，告诉了我这个喷杀僵尸的机会。现在</font><br>我真觉得自己完全不同了。”',
         NormalAttack: function() {
             PlayAudio("fume");
             var f = this,
@@ -1798,7 +1913,7 @@ var CPlants = NewO({
     }),
     oCoffeeBean = InheritO(CPlants, {
         EName: "oCoffeeBean",
-        CName: "Coffee Bean",
+        CName: "咖啡豆",
         width: 39,
         height: 97,
         beAttackedPointL: 10,
@@ -1808,8 +1923,8 @@ var CPlants = NewO({
         canEat: 0,
         PicArr: ["images/Card/Plants/CoffeeBean.png", "images/Plants/CoffeeBean/0.gif", "images/Plants/CoffeeBean/CoffeeBean.gif", "images/Plants/CoffeeBean/CoffeeBeanEat.gif" + $Random],
         AudioArr: ["coffee", "wakeup"],
-        Tooltip: "Coffee Bean can wake up sleeping mushrooms.",
-        Produce: 'Coffee Bean can wake up sleeping mushrooms.<p>Usage: <font color="#FF0000">Single use, immediate effect</font><br>Feature: <font color="#FF0000">Can be planted on other plants to wake up mushrooms</font></p>Coffee Bean: "Hey, guys! Hey, what\'s going on? Who is it? Hey! Did you see that thing? What thing? Wow! It\'s a lion!" Well, Coffee Bean is sure that this will make him very excited.',
+        Tooltip: "咖啡豆，可以唤醒睡眠中的蘑菇们。",
+        Produce: '咖啡豆，可以唤醒睡眠中的蘑菇们。<p>使用方法：<font color="#FF0000">单独使用，立即生效</font><br>特点：<font color="#FF0000">可以种在其他植物上，用来唤醒蘑菇们</font></p>咖啡豆：“嘿，伙计们！嘿，怎么回事？是谁？</font><br>嘿！你瞧见那个东西没？什么东西？哇！是狮子</font><br>！”嗯，咖啡豆确定，这样可以让自己很兴奋</font><br>。',
         InitTrigger: function() {},
         GetDBottom: function() {
             return 49
@@ -1840,15 +1955,15 @@ var CPlants = NewO({
     }),
     oGloomShroom = InheritO(oFumeShroom, {
         EName: "oGloomShroom",
-        CName: "Gloom Shroom",
+        CName: "忧郁菇",
         width: 112,
         height: 81,
         beAttackedPointR: 92,
         SunNum: 150,
         PicArr: ["images/Card/Plants/GloomShroom.png", "images/Plants/GloomShroom/0.gif", "images/Plants/GloomShroom/GloomShroom.gif", "images/Plants/GloomShroom/GloomShroomSleep.gif", "images/Plants/GloomShroom/GloomShroomAttack.gif", "images/Plants/GloomShroom/GloomShroomBullet.gif"],
         AudioArr: ["kernelpult", "kernelpult2"],
-        Tooltip: "Releases a large number of spores around itself<br>",
-        Produce: 'Releases a large number of spores around itself<p><font color="#FF0000">Can be planted on Fume Shroom</font></p>"I love to spray a lot of smoke," said Gloom Mushroom, "I know many people don\'t like it, they say it\'s rude and smells bad, I just want to say, do you want your brain to be eaten by zombies?"',
+        Tooltip: "围绕自身释放大量孢子<br>",
+        Produce: '围绕自身释放大量孢子<p><font color="#FF0000">可以种植在大喷菇上</font></p>“我喜欢喷射大量烟雾。”忧郁蘑菇说，“我</font><br>知道许多人不喜欢这样，他们说这又粗鲁啦烟</font><br>雾又很臭啦之类的，我只想说，你们想不想自</font><br>己的脑袋被僵尸吃掉？”',
         CanGrow: function(c, b, f) {
             var a = b + "_" + f,
                 d = c[1],
@@ -1925,7 +2040,7 @@ var CPlants = NewO({
     }),
     oPuffShroom = InheritO(oFumeShroom, {
         EName: "oPuffShroom",
-        CName: "Puff Shroom",
+        CName: "小喷菇",
         width: 40,
         height: 66,
         beAttackedPointL: 15,
@@ -1934,8 +2049,8 @@ var CPlants = NewO({
         Stature: -1,
         PicArr: ["images/Card/Plants/PuffShroom.png", "images/Plants/PuffShroom/0.gif", "images/Plants/PuffShroom/PuffShroom.gif", "images/Plants/PuffShroom/PuffShroomSleep.gif", "images/Plants/ShroomBullet.gif", "images/Plants/ShroomBulletHit.gif"],
         AudioArr: ["puff"],
-        Tooltip: "Shoots short-range spores at enemies",
-        Produce: 'Puff Shroom is free, but has a short range.<p>Damage: <font color="#FF0000">Medium</font><br>Range: <font color="#FF0000">Close<br>Sleeps during the day</font></p>Puff Shroom: "I just found out about the existence of zombies, like many mushrooms, I used to think of them as fairy tale and movie monsters. But this experience has opened my eyes."',
+        Tooltip: "向敌人发射短程孢子",
+        Produce: '小喷菇是免费的，不过射程很近。<p>伤害：<font color="#FF0000">中等</font><br>范围：<font color="#FF0000">近<br>白天要睡觉</font></p>小喷菇：“我也是最近才知道僵尸的存在，和</font><br>很多蘑菇一样，我只是把他们想象成童话和电</font><br>影里的怪物。不过这次的经历已经让我大开眼</font><br>界了。',
         GetDX: CPlants.prototype.GetDX,
         getTriggerRange: function(a, b, c) {
             return [
@@ -1971,17 +2086,17 @@ var CPlants = NewO({
     }),
     oScaredyShroom = InheritO(oFumeShroom, {
         EName: "oScaredyShroom",
-        CName: "Scaredy Shroom",
+        CName: "胆小菇",
         width: 57,
         height: 81,
         beAttackedPointR: 37,
         SunNum: 25,
         Cry: 0,
-        ArZ: {},
+        ArZ: [],
         Attacking: 0,
         PicArr: ["images/Card/Plants/ScaredyShroom.png", "images/Plants/ScaredyShroom/0.gif", "images/Plants/ScaredyShroom/ScaredyShroom.gif", "images/Plants/ScaredyShroom/ScaredyShroomSleep.gif", "images/Plants/ScaredyShroom/ScaredyShroomCry.gif", "images/Plants/ShroomBullet.gif", "images/Plants/ShroomBulletHit.gif"],
-        Tooltip: "Long-range shooter, but will curl up and stop moving when enemies get close",
-        Produce: 'Scaredy Shroom is a long-range shooter that hides when enemies get close.<p>Damage: <font color="#FF0000">Normal</font><br>Feature: <font color="#FF0000">Stops attacking when enemies get close<br>Sleeps during the day</font></p>"Who\'s there?" Scaredy Shroom whispers, barely audible. "Go away! I don\'t want to see anyone. Unless... unless you are from the circus."',
+        Tooltip: "远程射手, 但敌人靠近时会蜷缩不动",
+        Produce: '胆小菇是一种远程射手，敌人接近后会躲起来。<p>伤害：<font color="#FF0000">普通</font><br>特点：<font color="#FF0000">敌人接近后就停止攻击<br>白天睡觉</font></p>“谁在那？”胆小菇低声说，声音细微难辨。“</font><br>走开！我不想见任何人。除非……除非你是马</font><br>戏团的人。”',
         GetDX: CPlants.prototype.GetDX,
         getTriggerRange: CPlants.prototype.getTriggerRange,
         getTriggerR: function(c) {
@@ -2050,7 +2165,7 @@ var CPlants = NewO({
     }),
     oHypnoShroom = InheritO(oFumeShroom, {
         EName: "oHypnoShroom",
-        CName: "Hypno Shroom",
+        CName: "魅惑菇",
         width: 71,
         height: 78,
         beAttackedPointL: 10,
@@ -2059,8 +2174,8 @@ var CPlants = NewO({
         coolTime: 30,
         HP: 1,
         PicArr: ["images/Card/Plants/HypnoShroom.png", "images/Plants/HypnoShroom/0.gif", "images/Plants/HypnoShroom/HypnoShroom.gif", "images/Plants/HypnoShroom/HypnoShroomSleep.gif"],
-        Tooltip: "Makes a zombie fight for you",
-        Produce: 'When a zombie eats Hypno Shroom, it will turn and fight for you.<p>Usage: <font color="#FF0000">Single use, effective on contact</font><br>Feature: <font color="#FF0000">Turns a zombie to fight for you<br>Sleeps during the day</font></p>Hypno Shroom claims: "Zombies are our friends, they are seriously misunderstood, zombies play an important role in our ecosystem. We can and should work harder to make them learn to think in our way."',
+        Tooltip: "让一只僵尸为你作战",
+        Produce: '当僵尸吃下魅惑菇后，他将会掉转方向为你作</font><br>战。<p>使用方法：<font color="#FF0000">单独使用，接触生效</font><br>特点：<font color="#FF0000">让一只僵尸为你作战<br>白天睡觉</font></p>魅惑菇声称：“僵尸们是我们的朋友，他们被</font><br>严重误解了，僵尸们在我们的生态环境里扮演着</font><br>重要角色。我们可以也应当更努力地让他们学</font><br>会用我们的方式来思考。”',
         InitTrigger: function() {},
         getHurt: function(d, b, a) {
             var c = this;
@@ -2079,7 +2194,7 @@ var CPlants = NewO({
     }),
     oIceShroom = InheritO(oFumeShroom, {
         EName: "oIceShroom",
-        CName: "Ice Shroom",
+        CName: "寒冰菇",
         width: 83,
         height: 75,
         beAttackedPointR: 63,
@@ -2087,20 +2202,63 @@ var CPlants = NewO({
         coolTime: 50,
         PicArr: ["images/Card/Plants/IceShroom.png", "images/Plants/IceShroom/0.gif", "images/Plants/IceShroom/IceShroom.gif", "images/Plants/IceShroom/IceShroomSleep.gif", "images/Plants/IceShroom/Snow.gif", "images/Plants/IceShroom/icetrap.gif"],
         AudioArr: ["frozen", "wakeup"],
-        Tooltip: "Temporarily stops all enemies on the screen",
-        Produce: 'Ice Shroom can temporarily freeze all zombies on the screen.<p>Damage: <font color="#FF0000">Very low, freezes zombies</font><br>Range: <font color="#FF0000">All zombies on the screen</font><br>Usage: <font color="#FF0000">Single use, immediate effect<br>Sleeps during the day</font></p>Ice Shroom frowns, not because he is unhappy or dissatisfied, but because he has facial paralysis from a childhood trauma.',
+        Tooltip: "暂时使画面里的所有敌人停止行动",
+        Produce: '寒冰菇，能短暂的冻结屏幕上所有僵尸。<p>伤害：<font color="#FF0000">非常低，冻结僵尸</font><br>范围：<font color="#FF0000">屏幕上的所有僵尸</font><br>用法：<font color="#FF0000">单独使用，立即生效<br>白天睡觉</font></p>寒冰菇皱着眉头，倒不是因为它不高兴或不满</font><br>意，只是因为，它儿时因受创伤而</font><br>遗留下了面瘫。',
+        GetDX: CPlants.prototype.GetDX,
+        GetDY: CPlants.prototype.GetDY,
+        InitTrigger: function() {},
+        PrivateDie: function(a) {},
+        PrivateBirth: function(a) {
+            !oS.DKind ? (a.NormalAttack(a.id), a.getHurt = function(d, c, b) {}) : a.getHurt = CPlants.prototype.getHurt
+        },
+        WakeUP: function(a) {
+            var b = a.id;
+            a.Sleep = 0;
+            $(b).childNodes[1].src = "images/Plants/IceShroom/IceShroom.gif";
+            a.NormalAttack(b)
+        },
+        NormalAttack: function(a) {
+            oSym.addTask(100, function(c) {
+                var f = $P[c];
+                if (f) {
+                    PlayAudio("frozen");
+                    var e, d, b = "Snow_" + Math.random();
+                    for (d in $Z) {
+                        (e = $Z[d]).ZX < 901 && e.getFreeze(e, d)
+                    }
+                    oSym.addTask(40, function(g) {
+                        ClearChild(g)
+                    }, [NewEle(b, "div", "position:absolute;left:0;top:0;width:900px;height:600px;z-index:10;filter:alpha(opacity=50);opacity:.5;background:#9CF url(images/Plants/IceShroom/Snow.gif) no-repeat scroll " + (f.pixelLeft - 197) + "px " + (f.pixelTop - 80) + "px", 0, EDPZ)]);
+                    f.Die()
+                }
+            }, [a])
+        }
+    }),
+    oSunShroom = InheritO(oFumeShroom, {
+        EName: "oSunShroom",
+        CName: "阳光菇",
+        width: 59,
+        height: 61,
+        beAttackedPointL: 15,
+        beAttackedPointR: 44,
+        SunNum: 25,
+        Stature: -1,
+        Status: 0,
+        PicArr: ["images/Card/Plants/SunShroom.png", "images/Plants/SunShroom/0.gif", "images/Plants/SunShroom/SunShroom2.gif", "images/Plants/SunShroom/SunShroomSleep.gif", "images/Plants/SunShroom/SunShroom.gif"],
+        Tooltip: "阳光菇开始提供少量阳光，稍后提供正常数量阳光。",
+        Produce: '阳光菇开始提供少量阳光，稍后提供正常数量</font><br>阳光。<p>生产阳光：<font color="#FF0000">开始低，之后正常<br>白天睡觉</font></p>阳光菇讨厌阳光。恨到当它内部产生点阳光时</font><br>，就尽可能快的吐出来。它就是不能忍受这个</font><br>。对它来说，阳光令人厌恶。',
         GetDX: CPlants.prototype.GetDX,
         GetDY: CPlants.prototype.GetDY,
         InitTrigger: function() {},
         PrivateDie: function(a) {},
         PrivateBirth: function() {},
         BirthStyle: function(c, d, b, a) {
-            oS.DKind ? (c.canTrigger = 0, c.Sleep = 1, b.childNodes[1].src = "images/Plants/IceShroom/IceShroomSleep.gif") : (oSym.addTask(600, function(h, g, f) {
+            oS.DKind ? (c.canTrigger = 0, c.Sleep = 1, b.childNodes[1].src = "images/Plants/SunShroom/SunShroomSleep.gif") : (oSym.addTask(600, function(h, g, f) {
                 var e = $P[h];
                 e && e.ProduceSun(e, g, f)
             }, [d, GetX(c.C) - 40, GetY(c.R)]), oSym.addTask(12e3, function(f) {
                 var e = $P[f];
-                e && (e.Sleep = 0, $(f).childNodes[1].src = "images/Plants/IceShroom/IceShroom.gif", e.Status = 1)
+                e && (e.Sleep = 0, $(f).childNodes[1].src = "images/Plants/SunShroom/SunShroom.gif", e.Status = 1)
             }, [d]));
             EditEle(b, {
                 id: d
@@ -2115,477 +2273,319 @@ var CPlants = NewO({
         WakeUP: function(a) {
             var b = a.id;
             a.ProduceSun(a, GetX(a.C) - 40, GetY(a.R));
-            $(b).childNodes[1].src = "images/Plants/IceShroom/IceShroom.gif";
+            $(b).childNodes[1].src = "images/Plants/SunShroom/SunShroom2.gif";
             a.Sleep = 0;
             oSym.addTask(12e3, function(d) {
                 var c = $P[d];
-                c && ($(d).childNodes[1].src = "images/Plants/IceShroom/IceShroom.gif", c.Status = 1)
+                c && ($(d).childNodes[1].src = "images/Plants/SunShroom/SunShroom.gif", c.Status = 1)
             }, [b])
         }
     }),
-    oSunShroom = InheritO(oFumeShroom, {
-        EName: "oSunShroom",
-        CName: "Sun Shroom",
-        width: 59,
-        height: 61,
-        beAttackedPointL: 15,
-        beAttackedPointR: 44,
-        SunNum: 25,
-        Stature: -1,
-        Status: 0,
-        PicArr: ["images/Card/Plants/SunShroom.png", "images/Plants/SunShroom/0.gif", "images/Plants/SunShroom/SunShroom2.gif", "images/Plants/SunShroom/SunShroomSleep.gif", "images/Plants/SunShroom/SunShroom.gif"],
-        Tooltip: "Sunflower is your basic crop for producing more sun. Plant as many as you can!",
-        Produce: 'Sunflower is your economic crop for producing extra sun. Try to plant as many as possible!<p>Sun production: <font color="#FF0000">Medium</font></p>Sunflower can\'t help but dance to the beat. What beat? Well, it\'s the jazz beat of the earth itself, a rhythm only sunflowers can hear.',
-        BirthStyle: function(c, e, b, a) {
-            var d = b.childNodes[1];
-            d.src = "images/Plants/SunFlower/SunFlower.gif";
-            d.style.clip = "rect(0,auto,74px,0)";
-            d.style.height = "148px";
-            EditEle(b, {
-                id: e
-            }, a, EDPZ)
-        },
-        ChangePosition: function(c, a) {
-            var b = c.childNodes[1];
-            a ? SetStyle(b, {
-                clip: "rect(74px,auto,auto,auto)",
-                top: "-74px"
-            }) : SetStyle(b, {
-                clip: "rect(auto,auto,74px,auto)",
-                top: 0
-            })
-        },
-        PrivateBirth: function(a) {
-            oS.ProduceSun ? oSym.addTask(500, function(d, c, b) {
-                $P[d] && (a.ChangePosition($(d), 1), oSym.addTask(100, function(h, g, f, e) {
-                    $P[h] && (AppearSun(Math.floor(g + Math.random() * 41), f, 50, 0), oSym.addTask(100, function(i) {
-                        $P[i] && a.ChangePosition($(i), 0)
-                    }, [h]), oSym.addTask(2400, e, [h, g, f]))
-                }, [d, c, b, arguments.callee]))
-            }, [a.id, GetX(a.C) - 40, GetY(a.R)]) : a.getHurt = function(f, c, b) {
-                var e = this;
-                switch (c) {
-                    case 0:
-                        var d = e.HP -= b;
-                        !(d % 100) && (AppearSun(Math.floor(GetX(e.C) - 40 + Math.random() * 41), GetY(e.R), 25, 0), oSym.addTask(50, function(h, g) {
-                            AppearSun(Math.floor(GetX(h) - 40 + Math.random() * 41), GetY(g), 25, 0), oSym.addTask(100, function(i) {
-                                $P[i] && a.ChangePosition($(i), 0)
-                            }, [h]), oSym.addTask(2400, e, [h, g, f]))
-                        }, [e.C, e.R]), d < 1 ? e.Die() : oSym.addTask(50, function(h, g) {
-                            AppearSun(Math.floor(GetX(h) - 40 + Math.random() * 41), GetY(g), 25, 0)
-                        }, [e.C, e.R]));
-                        break;
-                    case 3:
-                        (e.HP -= b) < 1 && e.Die();
-                        break;
-                    default:
-                        e.Die(1)
-                }
-            }
-        },
-        InitTrigger: function() {}
-    }),
-    oTwinSunflower = InheritO(oSunFlower, {
-        EName: "oTwinSunflower",
-        CName: "Twin Sunflower",
-        width: 83,
-        height: 84,
-        beAttackedPointR: 63,
-        SunNum: 150,
-        PicArr: ["images/Card/Plants/TwinSunflower.png", "images/Plants/TwinSunflower/0.gif", "images/Plants/TwinSunflower/TwinSunflower1.gif", "images/Plants/TwinSunflower/TwinSunflower.gif"],
-        Tooltip: "Twin Sunflower produces twice as much sun as a normal sunflower<br>",
-        Produce: 'Twin Sunflower produces twice as much sun as a normal sunflower.<p>Sun production: <font color="#FF0000">Double<br>Can be planted on a normal sunflower</font></p>It was a crazy night, forbidden science brought Twin Sunflower into this world. Lightning, thunder, and howling winds all showed the world\'s rejection. But it didn\'t matter, Twin Sunflower still lives!',
-        PrivateBirth: function(a) {
-            var b = GetX(a.C);
-            oSym.addTask(500, function(f, d, c, e) {
-                $P[f] && (a.ChangePosition($(f), 1), oSym.addTask(100, function(k, h, g, j, i) {
-                    AppearSun(Math.floor(h + Math.random() * 21), j, 50, 0), AppearSun(Math.floor(g + Math.random() * 21), j, 50, 0), oSym.addTask(100, function(l) {
-                        $P[l] && a.ChangePosition($(l), 0)
-                    }, [k]), oSym.addTask(2400, i, [k, h, g, j])
-                }, [f, d, c, e, arguments.callee]))
-            }, [a.id, b - 40, b - 20, GetY(a.R)])
-        }
-    }),
-    oPumpkinHead = InheritO(CPlants, {
-        EName: "oPumpkinHead",
-        CName: "Pumpkin",
-        width: 97,
-        height: 67,
-        beAttackedPointL: 15,
-        beAttackedPointR: 82,
+    oDoomShroom = InheritO(oFumeShroom, {
+        EName: "oDoomShroom",
+        CName: "毁灭菇",
+        width: 102,
+        height: 91,
+        beAttackedPointR: 80,
+        coolTime: 50,
         SunNum: 125,
-        PKind: 2,
-        HP: 4e3,
-        coolTime: 30,
-        zIndex: 1,
-        PicArr: ["images/Card/Plants/PumpkinHead.png", "images/Plants/PumpkinHead/0.gif", "images/Plants/PumpkinHead/PumpkinHead.gif", "images/Plants/PumpkinHead/PumpkinHead1.gif", "images/Plants/PumpkinHead/PumpkinHead2.gif", "images/Plants/PumpkinHead/pumpkin_damage1.gif", "images/Plants/PumpkinHead/pumpkin_damage2.gif", "images/Plants/PumpkinHead/Pumpkin_back.gif"],
-        Tooltip: "Pumpkin can protect other plants with its shell.",
-        Produce: 'Pumpkin can protect other plants with its shell.<p>Toughness: <font color="#FF0000">High</font><br>Feature: <font color="#FF0000">Can be planted on other plants</font></p>Pumpkin hasn\'t heard from his cousin Renfield lately. Apparently, Renfield is a big star in some... what sport was it... Peggle Master? Pumpkin doesn\'t get it, he just wants to do his job.',
-        CanGrow: function(c, b, d) {
-            var a = b + "_" + d;
-            return c[2] ? 1 : oGd.$LF[b] == 1 ? !(d < 1 || d > 9 || oGd.$Crater[a] || oGd.$Tombstones[a]) : c[0]
-        },
-        GetDY: function(b, c, a) {
-            return a[0] ? -12 : -5
-        },
-        HurtStatus: 0,
-        getHurt: function(e, c, b) {
-            var d = this,
-                f = d.id,
-                a = $(f);
-            switch (true) {
-                case c && c < 3:
-                    d.Die(1);
-                    break;
-                case (d.HP -= b) < 1:
-                    d.Die();
-                    break;
-                case d.HP < 1334:
-                    d.HurtStatus < 2 && (d.HurtStatus = 2, a.childNodes[1].src = "images/Plants/PumpkinHead/pumpkin_damage2.gif");
-                    break;
-                case d.HP < 2667:
-                    d.HurtStatus < 1 && (d.HurtStatus = 1, a.childNodes[1].src = "images/Plants/PumpkinHead/pumpkin_damage1.gif", $(f + "_2").src = "images/Plants/PumpkinHead/Pumpkin_back.gif")
-            }
-        },
+        AudioArr: ["doomshroom"],
+        PicArr: ["images/Card/Plants/DoomShroom.png", "images/Plants/DoomShroom/0.gif", "images/Plants/DoomShroom/DoomShroom.gif", "images/Plants/DoomShroom/Sleep.gif", "images/Plants/DoomShroom/BeginBoom.gif", "images/Plants/DoomShroom/crater10.png", "images/Plants/DoomShroom/crater11.png", "images/Plants/DoomShroom/crater20.png", "images/Plants/DoomShroom/crater21.png", "images/Plants/DoomShroom/crater30.png", "images/Plants/DoomShroom/crater31.png", "images/Plants/DoomShroom/Boom.png"],
+        Tooltip: "造成大规模的伤害, 但会在原地留下一个坑, 坑中无法种植物",
+        Produce: '毁灭菇可以摧毁大范围的僵尸，并留下一个不</font><br>能种植物的大弹坑。<p>伤害：<font color="#FF0000">极高</font><br>范围：<font color="#FF0000">大范围内的所有僵尸</font><br>用法：<font color="#FF0000">单独使用，立即生效</font><br>特点：<font color="#FF0000">留下一个弹坑<br>白天睡觉</font></p>“你很幸运，我是和你一伙的，”毁灭菇说，“</font><br>我能摧毁任何你所珍视的东西，小菜一碟。”',
         InitTrigger: function() {},
         BirthStyle: function(c, d, b, a) {
-            b.childNodes[1].src = "images/Plants/PumpkinHead/PumpkinHead1.gif";
+            oS.DKind ? (c.Sleep = 1, b.childNodes[1].src = c.PicArr[c.SleepGif]) : (c.Sleep = 0, c.getHurt = function() {}, b.childNodes[1].src = "images/Plants/DoomShroom/BeginBoom.gif", c.NormalAttack(d));
             EditEle(b, {
                 id: d
-            }, a, EDPZ);
-            NewImg(d + "_2", "images/Plants/PumpkinHead/PumpkinHead2.gif", "left:" + c.pixelLeft + "px;top:" + c.pixelTop + "px;z-index:" + (c.zIndex - 2), EDPZ)
+            }, a, EDPZ)
         },
-        PrivateDie: function(a) {
-            ClearChild($(a.id + "_2"))
+        WakeUP: function(a) {
+            var b = a.id;
+            a.Sleep = 0;
+            a.getHurt = function() {};
+            $(b).childNodes[1].src = "images/Plants/DoomShroom/BeginBoom.gif";
+            a.NormalAttack(b)
+        },
+        NormalAttack: function(a) {
+            oSym.addTask(50, function(c) {
+                PlayAudio("doomshroom");
+                var d = $P[c],
+                    q = c + "_Boom";
+                if (d) {
+                    var g = $(c),
+                        l = d.R,
+                        h = l > 3 ? l - 2 : 1,
+                        f = Math.min(oS.R, l + 2),
+                        n = d.pixelLeft - 240,
+                        m = d.pixelRight + 240,
+                        e, k, b = GetC(d.AttackedLX),
+                        o, r = l + "_" + b,
+                        j = oGd.$;
+                    do {
+                        k = (e = oZ.getArZ(n, m, h)).length;
+                        while (k--) {
+                            e[k].getExplosion()
+                        }
+                    } while (h++ < f);
+                    d.Die();
+                    (o = j[r + "_" + 0]) && o.Die();
+                    (o = j[r + "_" + 2]) && o.Die();
+                    oGd.$Crater[r] = 2;
+                    NewEle(q, "div", "position:absolute;overflow:hidden;z-index:" + (d.zIndex + 2) + ";width:283px;height:324px;left:" + (d.pixelLeft - 80) + "px;top:" + (d.pixelTop - 220) + "px;background:url(images/Plants/DoomShroom/Boom.png) no-repeat", 0, EDPZ);
+                    oSym.addTask(20, function(i) {
+                        ClearChild(i)
+                    }, [NewEle(q, "div", "position:absolute;z-index:20;width:900px;height:600px;left:0;top:0;background:#FFF;*filter:alpha(opacity=50);opacity:.5", 0, EDPZ)]);
+                    ImgSpriter(q, c, [
+                        ["0 0", 10, 1],
+                        ["-283px 0", 10, 2],
+                        ["-566px 0", 10, 3],
+                        ["-849px 0", 10, 4],
+                        ["-1132px 0", 10, 5],
+                        ["-1415px 0", 10, 6],
+                        ["-1698px 0", 10, 7],
+                        ["-1981px 0", 10, 8],
+                        ["-2264px 0", 10, 9],
+                        ["-2547px 0", 10, -1]
+                    ], 0, function(i, p) {
+                        ClearChild($(i));
+                        d.setCrater(c + "_crater", l, b, d.pixelLeft + 3, d.pixelTop + 50)
+                    })
+                }
+            }, [a])
+        },
+        setCrater: function(f, b, d, e, c) {
+            var a;
+            switch (oGd.$LF[b]) {
+                case 1:
+                    a = NewEle(f, "div", "position:absolute;z-index:" + (3 * b - 1) + ";overflow:hidden;background:url(images/Plants/DoomShroom/crater1" + oS.DKind + ".png) no-repeat;width:90px;height:61px;left:" + (e || GetX(d) - 45) + "px;top:" + (c || GetY(b) - 30) + "px", 0, EDPZ);
+                    break;
+                case 2:
+                    a = NewEle(f, "div", "position:absolute;z-index:" + (3 * b - 1) + ";overflow:hidden;background:url(images/Plants/DoomShroom/crater2" + oS.DKind + ".png) no-repeat;width:85px;height:53px;left:" + (e || GetX(d) - 42) + "px;top:" + (c || GetY(b) - 26) + "px", 0, EDPZ);
+                    break;
+                case 3:
+                    a = NewEle(f, "div", "position:absolute;z-index:" + (3 * b - 1) + ";overflow:hidden;background:url(images/Plants/DoomShroom/crater31.png) no-repeat;width:75px;height:77px;left:" + (e || GetX(d) - 37) + "px;top:" + (c || GetY(b) - 19) + "px", 0, EDPZ);
+                    break;
+                default:
+            }
+            oSym.addTask(9e3, function(g) {
+                var h = b + "_" + d;
+                g.style.backgroundPosition = "100% 0";
+                oGd.$Crater[h] = 1;
+                oSym.addTask(9e3, function(i, j) {
+                    ClearChild(i);
+                    delete oGd.$Crater[j]
+                }, [g, h])
+            }, [a])
         }
     }),
-    oFlowerPot = InheritO(CPlants, {
-        EName: "oFlowerPot",
-        CName: "Flower Pot",
-        width: 72,
-        height: 68,
-        beAttackedPointR: 52,
+    oTangleKlep = InheritO(CPlants, {
+        EName: "oTangleKlep",
+        CName: "缠绕水草",
+        width: 90,
+        height: 72,
+        beAttackedPointL: 15,
+        beAttackedPointR: 80,
+        coolTime: 30,
         SunNum: 25,
-        BookHandBack: 6,
-        HP: 1e3,
-        PicArr: ["images/Card/Plants/FlowerPot.png", "images/Plants/FlowerPot/0.gif", "images/Plants/FlowerPot/FlowerPot.gif"],
-        PKind: 0,
-        Stature: -1,
-        GetDY: function(b, c, a) {
-            return 6
-        },
-        CanGrow: function(e, d, f) {
-            var c = d + "_" + f,
-                b = oGd.$LF[d],
-                a = f < 1 || f > 9;
-            return b % 2 ? b < 3 ? !(a || e[1] || e[2] || e[0] || oGd.$Crater[c] || oGd.$Tombstones[c]) : !(a || e[0] || oGd.$Crater[c]) : 0
-        },
-        Tooltip: "Allows plants to be planted on rooftops",
-        Produce: 'Flower Pot allows you to plant on rooftops.<p>Feature: <font color="#FF0000">Lets you plant on rooftops</font></p>"I\'m a flower pot for planting plants, but I\'m also a plant. Surprised?"',
-        InitTrigger: function() {}
-    }),
-    oCFlowerPot = InheritO(oFlowerPot, {
-        EName: "oCFlowerPot",
-        PicArr: ["images/Card/Plants/CFlowerPot.png", "images/Plants/FlowerPot/C/0.gif", "images/Plants/FlowerPot/C/CFlowerPot.gif"],
-        Produce: "Allows plants to be planted on ceramic tiles.</font></p>Ceramic Flower Pot, no introduction needed"
-    }),
-    oLilyPad = InheritO(oFlowerPot, {
         BookHandBack: 4.9,
-        Stature: -1,
-        EName: "oLilyPad",
-        CName: "Lily Pad",
-        width: 79,
-        height: 58,
-        beAttackedPointR: 59,
-        HP: 1e3,
-        PicArr: ["images/Card/Plants/LilyPad.png", "images/Plants/LilyPad/0.gif", "images/Plants/LilyPad/LilyPad.gif"],
-        getShadow: function(a) {
-            return "left:-8px;top:25px"
+        GetDY: function(b, c, a) {
+            return 5
         },
+        NormalGif: 1,
+        AudioArr: ["TangleKlep"],
+        PicArr: ["images/Card/Plants/TangleKlep.png", "images/Plants/TangleKlep/0.gif", "images/Plants/TangleKlep/Float.gif", "images/Plants/TangleKlep/Grab.png", "images/interface/splash.png"],
+        Tooltip: "可以将僵尸拉入水底的水生植物",
+        Produce: '缠绕水草是一种可以把接近他的僵尸拉进水中</font><br>的水生植物。<p>伤害：<font color="#FF0000">极高</font><br>用法：<font color="#FF0000">单独使用，接触后生效</font><br>特点：<font color="#FF0000">必须种在水中</font></p>“我是完全隐形的，”缠绕水草自己想，“我就</font><br>藏在水面下，没人会看到我。”他的朋友告诉他</font><br>，他们可以清楚地看到他。不过，缠绕水草似</font><br>乎不想改变自己的看法。',
         CanGrow: function(c, b, d) {
             var a = b + "_" + d;
-            return !(d < 1 || d > 9 || oGd.$LF[b] - 2 || c[0] || c[1] || oGd.$Crater[a] || oGd.$Tombstones[a])
+            return !(oGd.$LF[b] != 2 || d < 1 || d > 9 || oGd.$Crater[a] || c[0] || c[1] || oGd.$Tombstones[a])
         },
-        Tooltip: "Lily Pad lets you plant non-aquatic plants on water.",
-        Produce: 'Lily Pad lets you plant non-aquatic plants on water.<p>Feature: <font color="#FF0000">Non-aquatic plants can be planted on it<br>Must be planted on water</font></p>Lily Pad never complains, nor does it care what happens. Plants grow on it, and it says nothing. Does it have any surprising thoughts or terrible secrets? No one knows. Lily Pad keeps it all inside.',
-        // ...existing code...
-    }),
-    oPotatoMine = InheritO(CPlants, {
-        EName: "oPotatoMine",
-        CName: "Potato Mine",
-        width: 75,
-        height: 55,
-        beAttackedPointR: 55,
-        SunNum: 25,
-        coolTime: 30,
-        Stature: -1,
-        HP: 1e3,
-        CanGrow: function(c, b, e) {
-            var a = b + "_" + e,
-                d = oS.ArP;
-            return d ? oGd.$LF[b] == 1 ? e > 0 && e < d.ArC[1] && !(oGd.$Crater[a] || oGd.$Tombstones[a] || c[1]) : c[0] && !c[1] : oGd.$LF[b] == 1 ? !(e < 1 || e > 9 || oGd.$Crater[a] || oGd.$Tombstones[a] || c[1]) : c[0] && !c[1]
-        },
-        PicArr: ["images/Card/Plants/PotatoMine.png", "images/Plants/PotatoMine/0.gif", "images/Plants/PotatoMine/PotatoMine.gif", "images/Plants/PotatoMine/PotatoMineNotReady.gif", "images/Plants/PotatoMine/PotatoMine_mashed.gif", "images/Plants/PotatoMine/ExplosionSpudow.gif"],
-        Tooltip: "Explodes on contact with enemies<br>Needs time to arm",
-        Produce: 'Potato Mine is powerful, but needs time to arm itself. Plant them in the path of zombies, and they will explode on contact.<p>Damage: <font color="FF0000">Huge</font><br>Range: <font color="#FF0000">All zombies in a small area</font><br>Usage: <font color="#FF0000">Single use, needs arming time.</font></p>Some say Potato Mine is lazy because he leaves everything to the last minute. Potato Mine doesn\'t care, he\'s busy thinking about his investment strategy.',
-        Status: 0,
-        AudioArr: ["potato_mine"],
-        canTrigger: 0,
-        BirthStyle: function(d, e, c, b, a) {
-            c.childNodes[1].src = !a ? "images/Plants/PotatoMine/PotatoMineNotReady.gif" : (~ function() {
-                d.Status = 1;
-                d.canTrigger = 1;
-                d.getHurt = d.getHurt2
-            }(), "images/Plants/PotatoMine/PotatoMine.gif");
-            EditEle(c, {
-                id: e
-            }, b, EDPZ)
-        },
-        getHurt2: function(d, b, a) {
-            var c = this;
-            b > 2 ? (c.HP -= a) < 1 && c.Die() : c.NormalAttack(c.pixelLeft, c.pixelRight, c.R)
-        },
-        PrivateBirth: function(b, a) {
-            !a && oSym.addTask(1500, function(d) {
-                var c = $P[d];
-                c && ($(d).childNodes[1].src = "images/Plants/PotatoMine/PotatoMine.gif", c.Status = 1, c.canTrigger = 1, c.getHurt = c.getHurt2)
-            }, [b.id])
+        getShadow: function(a) {
+            return "display:none"
         },
         getTriggerRange: function(a, b, c) {
             return [
                 [b, c, 0]
             ]
         },
-        TriggerCheck: function(e, c) {
-            var a = this.R,
-                b = this.C;
-            e.beAttacked && e.Altitude < 2 && !oGd.$[a + "_" + b + "_2"] && this.NormalAttack(this.pixelLeft, this.pixelRight, this.R)
+        BirthStyle: function(c, d, b, a) {
+            b.childNodes[1].src = "images/Plants/TangleKlep/Float.gif";
+            EditEle(b, {
+                id: d
+            }, a, EDPZ)
         },
-        NormalAttack: function(j, h, e) {
-            var g = this,
-                b = g.id,
-                d = $(b),
-                c = oZ.getArZ(j, h, e),
-                f = c.length,
-                a;
-            while (f--) {
-                (a = c[f]).Altitude < 2 && a.getThump()
-            }
-            g.Die(1);
-            PlayAudio("potato_mine");
-            EditEle(d.childNodes[1], {
-                src: "images/Plants/PotatoMine/PotatoMine_mashed.gif"
-            }, {
-                width: "132px",
-                height: "93px",
-                left: "-40px",
-                top: "-20px"
-            });
-            NewImg(0, "images/Plants/PotatoMine/ExplosionSpudow.gif", "left:-90px;top:-40px", d);
-            oSym.addTask(200, function(i) {
-                ClearChild(i.lastChild);
-                oSym.addTask(100, ClearChild, [i])
-            }, [d])
+        getHurt: function(d, b, a) {
+            var c = this;
+            b == 3 ? (c.HP -= a) < 1 && c.Die() : (c.canTrigger = 0, c.NormalAttack(c, d))
+        },
+        TriggerCheck: function(b, a) {
+            b.AttackedLX < GetX(9) && b.beAttacked && (this.canTrigger = 0, this.NormalAttack(this, b))
+        },
+        NormalAttack: function(a, b) {
+            a.getHurt = function() {};
+            b.getHurt = function() {};
+            b.beAttacked = 0;
+            b.isAttacking = 1;
+            NewImg(0, "images/Plants/TangleKlep/Grab.png", "left:" + b.beAttackedPointL + "px;top:" + (b.height - 67) + "px", b.Ele);
+            oSym.addTask(50, function(g, h) {
+                PlayAudio("TangleKlep");
+                var e = g.id,
+                    f = h.id,
+                    d = e + "_splash",
+                    c = f + "_splash";
+                NewEle(d, "div", "position:absolute;background:url(images/interface/splash.png);left:" + (g.pixelLeft - 4) + "px;top:" + (g.pixelTop - 16) + "px;width:97px;height:88px;over-flow:hidden", 0, EDPZ);
+                NewEle(c, "div", "position:absolute;background:url(images/interface/splash.png);left:" + (h.AttackedLX - 10) + "px;top:" + (h.pixelTop + h.height - 88) + "px;width:97px;height:88px;over-flow:hidden", 0, EDPZ);
+                ImgSpriter(d, e, [
+                    ["0 0", 9, 1],
+                    ["-97px 0", 9, 2],
+                    ["-194px 0", 9, 3],
+                    ["-291px 0", 9, 4],
+                    ["-388px 0", 9, 5],
+                    ["-485px 0", 9, 6],
+                    ["-582px 0", 9, 7],
+                    ["-679px 0", 9, -1]
+                ], 0, function(i, j) {
+                    ClearChild($(i))
+                });
+                ImgSpriter(c, f, [
+                    ["0 0", 9, 1],
+                    ["-97px 0", 9, 2],
+                    ["-194px 0", 9, 3],
+                    ["-291px 0", 9, 4],
+                    ["-388px 0", 9, 5],
+                    ["-485px 0", 9, 6],
+                    ["-582px 0", 9, 7],
+                    ["-679px 0", 9, -1]
+                ], 0, function(i, j) {
+                    ClearChild($(i))
+                });
+                h.DisappearDie();
+                g.Die()
+            }, [a, b])
         }
     }),
-    oTorchwood = InheritO(CPlants, {
-        EName: "oTorchwood",
-        CName: "Torchwood",
-        width: 73,
-        height: 83,
-        beAttackedPointR: 53,
-        SunNum: 175,
-        PicArr: ["images/Card/Plants/Torchwood.png", "images/Plants/Torchwood/0.gif", "images/Plants/Torchwood/Torchwood.gif", "images/Plants/PB00.gif", "images/Plants/PB01.gif", "images/Plants/PB10.gif", "images/Plants/PB11.gif", "images/Plants/Torchwood/SputteringFire.gif"],
-        AudioArr: ["firepea", "ignite", "ignite2"],
-        Tooltip: "Torchwood can turn the peas that pass through it into fireballs, causing double damage.",
-        Produce: 'Torchwood can turn the peas that pass through it into fireballs, causing double damage.<p>Feature: <font color="#FF0000">Makes the fireballs passing through it deal double damage. Fireballs also</font><br>deal splash damage to nearby zombies</font></p>Everyone likes and respects Torchwood. They admire his honesty, steadfast friendship, and ability to enhance pea damage. But he has his own secret: he can\'t read!',
-        PrivateBirth: function(c) {
-            var a = c.R,
-                b = c.C;
-            oGd.$Torch[a + "_" + b] = c.id;
-            oS.HaveFog && oGd.GatherFog(a, b, 1, 1, 0)
-        },
-        InitTrigger: function() {},
-        PrivateDie: function(c) {
-            var a = c.R,
-                b = c.C;
-            delete oGd.$Torch[a + "_" + b];
-            oS.HaveFog && oGd.GatherFog(a, b, 1, 1, 1)
-        },
-        NormalAttack: function() {
-            var a = this,
-                b = "PB" + Math.random();
-            EditEle(a.BulletEle.cloneNode(false), {
-                id: b
-            }, 0, EDPZ);
-            oSym.addTask(15, function(d) {
-                var c = $(d);
-                c && SetVisible(c)
-            }, [b]);
-            oSym.addTask(1, function(f, j, h, c, n, i, m, k, o, g) {
-                var l, e = GetC(n),
-                    d = oZ["getZ" + c](n, i);
-                m == 0 && g[i + "_" + e] && k != e && (PlayAudio("firepea"), m = 1, h = 40, k = e, j.src = "images/Plants/PB" + m + c + ".gif");
-                d && d.Altitude == 1 ? (d[{
-                    "-1": "getSnowPea",
-                    0: "getPea",
-                    1: "getFirePea"
-                } [m]](d, h, c), SetStyle(j, {
-                    left: o + 28 + "px"
-                }).src = "images/Plants/PeaBulletHit2.gif", oSym.addTask(75, ClearChild, [j])) : (n += l = !c ? 5 : -5) < oS.W && n > 100 ? (j.style.left = (o += l) + "px", oSym.addTask(1, arguments.callee, [f, j, h, c, n, i, m, k, o, g])) : ClearChild(j)
-            }, [b, $(b), 20, 0, a.AttackedLX, a.R, 0, 0, a.AttackedLX - 40, oGd.$Torch])
-        }
-    }),
-    oWallNut = InheritO(CPlants, {
-        EName: "oWallNut",
-        CName: "Wall Nut",
-        width: 65,
-        height: 73,
-        beAttackedPointR: 45,
-        SunNum: 50,
-        coolTime: 15.5,
-        HP: 4e3,
-        PicArr: ["images/Card/Plants/WallNut.png", "images/Plants/WallNut/0.gif", "images/Plants/WallNut/WallNut.gif", "images/Plants/WallNut/Wallnut_cracked1.gif", "images/Plants/WallNut/Wallnut_cracked2.gif"],
-        Tooltip: "Wall Nut has a hard shell that can protect other plants.",
-        Produce: 'Wall Nut has a hard shell that can be used to protect other plants.<p>Toughness: <font color="FF0000">High</font></p>Wall Nut: "People want to know, what does it feel like to be constantly gnawed on by zombies? They don\'t know, my limited senses only allow me to feel a numbness, like a relaxing back massage."',
-        CanGrow: function(c, b, f) {
-            var a = b + "_" + f,
-                d = c[1],
-                e = oS.ArP;
-            return e ? oGd.$LF[b] == 1 ? f > 0 && f < e.ArC[1] && !(oGd.$Crater[a] || oGd.$Tombstones[a] || d) : c[0] && !d : d && d.EName == "oWallNut" ? 1 : oGd.$LF[b] == 1 ? !(f < 1 || f > 9 || oGd.$Crater[a] || oGd.$Tombstones[a] || d) : c[0] && !d
-        },
-        InitTrigger: function() {},
-        HurtStatus: 0,
-        getHurt: function(e, b, a) {
-            var c = this,
-                d = $(c.id).childNodes[1];
-            !(b % 3) ? (c.HP -= a) < 1 ? c.Die() : c.HP < 1334 ? c.HurtStatus < 2 && (c.HurtStatus = 2, d.src = "images/Plants/WallNut/Wallnut_cracked2.gif") : c.HP < 2667 && c.HurtStatus < 1 && (c.HurtStatus = 1, d.src = "images/Plants/WallNut/Wallnut_cracked1.gif"): c.Die(1)
-        }
-    }),
-    oLing = InheritO(oWallNut, {
-        EName: "oLing",
-        CName: "Ling",
-        width: 90,
-        height: 72,
-        beAttackedPointL: 15,
-        beAttackedPointR: 80,
+    oSeaShroom = InheritO(oPuffShroom, {
+        EName: "oSeaShroom",
+        CName: "海蘑菇",
+        width: 48,
+        height: 99,
+        beAttackedPointL: 10,
+        beAttackedPointR: 40,
+        coolTime: 30,
         BookHandBack: 4.9,
-        HP: 1e4,
+        Sleep: 0,
         getShadow: function(a) {
             return "display:none"
         },
-        PicArr: ["images/Card/Plants/Ling.png", "images/Plants/Ling/0.gif", "images/Plants/Ling/Ling.gif"],
-        Tooltip: "South Lake Ling is the first obstacle in the water",
-        Produce: 'South Lake Ling is the first obstacle in the water.<p>Toughness: <font color="FF0000">High</font></p>Look, what a big cashew! Today, someone said to South Lake Ling, but he doesn\'t care. South Lake Ling thinks about only one thing every day: "If Emperor Qianlong hadn\'t opened his mouth, could I have used my horns to stab zombies?!"',
+        PicArr: ["images/Card/Plants/SeaShroom.png", "images/Plants/SeaShroom/0.gif", "images/Plants/SeaShroom/SeaShroom.gif", "images/Plants/SeaShroom/SeaShroomSleep.gif", "images/Plants/ShroomBullet.gif", "images/Plants/ShroomBulletHit.gif"],
         CanGrow: function(c, b, d) {
             var a = b + "_" + d;
             return !(d < 1 || d > 9 || oGd.$LF[b] - 2 || c[0] || c[1] || oGd.$Crater[a] || oGd.$Tombstones[a])
         },
-        getHurt: function(e, b, a) {
-            var c = this,
-                d = $(c.id).childNodes[1];
-            !(b % 3) ? (c.HP -= a) < 1 ? c.Die() : c.HP < 1334 ? c.HurtStatus < 2 && (c.HurtStatus = 2, d.src = "images/Plants/Ling/Ling.gif") : c.HP < 2667 && c.HurtStatus < 1 && (c.HurtStatus = 1, d.src = "images/Plants/Ling/Ling.gif"): c.Die(1)
-        }
-    }),
-    oNutBowling = InheritO(CPlants, {
-        EName: "oNutBowling",
-        CName: "Nut Bowling",
-        width: 71,
-        height: 71,
-        beAttackedPointL: 10,
-        beAttackedPointR: 61,
-        SunNum: 0,
-        HP: 4e3,
-        coolTime: 0,
-        canEat: 0,
-        Tooltip: "",
-        PicArr: ["images/Card/Plants/WallNut.png", "images/Plants/WallNut/0.gif", "images/Plants/WallNut/WallNutRoll.gif"],
-        AudioArr: ["bowling", "bowlingimpact", "bowlingimpact2"],
-        Produce: "",
-        CanAttack: 1,
-        InitTrigger: function() {},
-        getHurt: function() {},
-        CanGrow: function(d, e, f) {
-            return true
+        BirthStyle: function(c, d, b, a) {
+            EditEle(b, {
+                id: d
+            }, a, EDPZ)
         },
-        NormalAttack: null,
-        PrivateBirth: function(c) {
-            var d = $(c.id);
-            PlayAudio("bowling");
-            (function(z, y, q, r, p, x, e, g, b) {
-                var a = z.R,
-                    l = z.C,
-                    A, u, s, v = 0,
-                    w, i, t = false;
-                if (z.CanAttack && (A = oZ.getZ0(r, a)) && A.getCrushed(z)) {
-                    u = A.id;
-                    PlayAudio(["bowlingimpact", "bowlingimpact2"][Math.floor(Math.random() * 2)]);
-                    switch (A.Ornaments) {
-                        case 0:
-                            A.NormalDie();
-                            break;
-                        case 1:
-                            A.getHit0(A, Math.min(A.OrnHP, 900), 0);
-                            break;
-                        default:
-                            z.side ? A.Normaldie() : A.CheckOrnHP(A, u, A.OrnHP, 400, A.PicArr, 0, 0, 0)
-                    }
-                    z.CanAttack = 0;
-                    switch (a) {
-                        case oS.R:
-                            e = -1;
-                            break;
-                        case 1:
-                            e = 1;
-                            break;
-                        default:
-                            switch (e) {
-                                case 1:
-                                    e = -1;
-                                    break;
-                                case -1:
-                                    e = 1;
-                                    break;
-                                default:
-                                    e = Math.random() > .5 ? 1 : -1
-                            }
-                    }
-                    oSym.addTask(1, arguments.callee, [z, y, z.AttackedLX + 20, z.AttackedRX + 20, z.pixelLeft + 20, x, e, g, b])
-                } else {
-                    switch (e) {
-                        case 1:
-                            z.pixelBottom + 2 > b && (e = -1);
-                            break;
-                        case -1:
-                            z.pixelBottom - 2 < g && (e = 1);
-                            break
-                    }
-                    q > y ? z.Die() : (i = GetC(z.pixelRight += 2), z.AttackedLX = q += 2, z.AttackedRX = r += 2, w = GetR(z.pixelBottom += e * 2), SetStyle(x, {
-                        left: (z.pixelLeft = p += 2) + "px",
-                        top: (z.pixelTop += e * 2) + "px"
-                    }), w != a && (z.R = w, t = true, !z.CanAttack && (z.CanAttack = 1)), i != l && (z.C = i, t = true), t && (oGd.del({
-                        R: a,
-                        C: l,
-                        PKind: 1
-                    }), oGd.add(z, w + "_" + i + "_1")), oSym.addTask(1, arguments.callee, [z, y, z.AttackedLX, z.AttackedRX, z.pixelLeft, x, e, g, b]))
-                }
-            })(c, oS.W, c.AttackedLX, c.AttackedRX, c.pixelLeft, d, 0, GetY1Y2(1)[0], 600)
-    }),
-    oGoldenPrize = InheritO(CPlants, {
-        EName: "oGoldenPrize",
-        CName: "Golden Sunflower Trophy",
-        PicArr: ["images/interface/0.gif", "images/interface/0.gif"],
-        Tooltip: "Congratulations on passing this challenge level!"
-    }),
-    oShovel = InheritO(CPlants, {
-        EName: "oShovel",
-        CName: "Shovel",
-        width: 130,
-        height: 114,
-        beAttackedPointR: 70,
-        PicArr: ["images/interface/Shovel/0.gif", "images/interface/Shovel/0.gif"],
-        Tooltip: "The shovel can remove plants!"
+        Tooltip: "发射短距离孢子的水生植物",
+        Produce: '海蘑菇，能够发射短程孢子的水生植物。<p>伤害：<font color="#FF0000">普通</font><br>射程：<font color="#FF0000">短<br>必须种在水上</font></p>海蘑菇从来没看到过大海，大海就在他的名字</font><br>里，他总听到关于大海的事。他只是没找到合适的</font><br>时间，总有一天……是的，他会见到海的。'
     });
+oCactus = InheritO(CPlants, {
+    EName: "oCactus",
+    CName: "仙人掌",
+    width: 122,
+    height: 157,
+    SunNum: 125,
+    beAttackedPointL: 10,
+    beAttackedPointR: 80,
+    AudioArr: ["plantgrow"],
+    Status: 0,
+    PicArr: function() {
+        return ["images/Card/Plants/Cactus.png", "images/Plants/Cactus/0.gif", "images/Plants/Cactus/Cactus.gif", "images/Plants/Cactus/Cactus2.gif", "images/Plants/Cactus/Attack.gif", "images/Plants/Cactus/Attack2.gif", "images/Plants/Cactus/Elongation.gif", "images/Plants/Cactus/Shorten.gif", "images/Plants/Cactus/Projectile32.png"]
+    }(),
+    Tooltip: "能发射刺穿气球的子弹",
+    Produce: '仙人掌发射的穿刺弹可以用来打击地面和空中</font><br>目标<p>伤害：<font color="#FF0000">中等</font><br>范围：<font color="#FF0000">地面和空中</font></p>确实，仙人掌非常“刺儿”，但是她的刺下，隐</font><br>藏着颗温柔的心，充满着爱和善良。她只是想拥</font><br>抱别人，和被别人拥抱。大多数人都做不到这点</font><br>，但是仙人掌她并不介意。她盯着一只铠甲鼠好</font><br>一阵子了，这次好像真的可以抱抱了。',
+    getShadow: function(a) {
+        return "left:3px;top:132px"
+    },
+    PrivateBirth: function(a) {
+        a.ES = a.Elongation
+    },
+    TriggerCheck: function(b, a) {
+        this.ES() && (this.canTrigger = 0, this.CheckLoop(b.id, a))
+    },
+    CheckLoop: function(b, c) {
+        var a = this.id;
+        this.NormalAttack(b);
+        this.ES();
+        this.Status == 0 && oSym.addTask(140, function(e, f, h) {
+            var g;
+            (g = $P[e]) && g.ES() && g.AttackCheck1(f, h)
+        }, [a, b, c])
+    },
+    CheckLoop2: function(b, c) {
+        var a = this.id;
+        this.NormalAttack(b);
+        this.ES();
+        this.Status && oSym.addTask(150, function(e, f, h) {
+            var g;
+            (g = $P[e]) && g.ES() && g.AttackCheck12(f, h)
+        }, [a, b, c])
+    },
+    AttackCheck1: function(g, f) {
+        var b = this,
+            c = b.oTrigger,
+            a = $Z[g],
+            h, e, k, j;
+        if (a && a.PZ && (h = c[a.R])) {
+            k = a.ZX;
+            e = h.length;
+            while (e--) {
+                j = h[e];
+                if (j[0] <= k && j[1] >= k && a.Altitude > 0) {
+                    b.CheckLoop(g, j[2]);
+                    return
+                }
+            }
+        }
+        b.canTrigger = 1
+    },
+    AttackCheck12: function(a, c) {
+        var b = this;
+        b.CheckLoop(a, c)
+    },
+    Elongation: function() {
+        var a = this,
+            b = a.id;
+        if (!oGd.$Balloon[a.R] > 0) {
+            return true
+        } else {
+            PlayAudio("plantgrow");
+            a.canTrigger = 0;
+            a.Status = 1;
+            $(b).childNodes[1].src = "images/Plants/Cactus/Elongation.gif";
+            oSym.addTask(1, function(e) {
+                var d = $P[e],
+                    c;
+                if (d) {
+                    d.NormalGif = 3;
+                    $(e).childNodes[1].src = "images/Plants/Cactus/Cactus2.gif";
+                    c = d.CheckLoop;
+                    d.CheckLoop = d.CheckLoop2;
+                    d.CheckLoop2 = c;
+                    c = d.NormalAttack;
+                    d.NormalAttack = d.NormalAttack2;
+                    d.NormalAttack2 = c;
+                    d.ES = d.Shorten;
+                    d.canTrigger = 1
+                }
+            }, [b]);
+            return false
+        }
+    },
+    Shorten: function() {
+        var a = this,
             b = a.id;
         if (oGd.$Balloon[a.R] > 0) {
             return true

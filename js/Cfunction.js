@@ -85,7 +85,7 @@ var $User = function() {
                     try {
                         a.Now += a.NowStep
                     } catch (b) {
-                        alert("Timeout, exiting game");
+                        alert("超时退出游戏");
                         location.reload()
                     }
                     a.Timer = setTimeout(arguments.callee, a.TimeStep)
@@ -1796,7 +1796,7 @@ var $User = function() {
         PlayAudio("scream");
         NewImg("iGameOver", "images/interface/ZombiesWon.png", "width:900px;height:600px;z-index:255", EDAll, {
             onclick: function() {
-                SelectModal(0);
+                SelectModal(oS.Lvl)
             }
         });
         oSym.Stop()
@@ -2475,19 +2475,19 @@ $SSml = function(d, c, a) {
     }
     PausedAudioArr.length = 0
 } : function() {}, AllAudioMuted = function() {
-        var a;
-        for (a in oAudio) {
-            oAudio[a].muted = true
-        }
-    }, AllAudioMuteCanceled = function() {
-        var a;
-        for (a in oAudio) {
-            oAudio[a].muted = false
-        }
-    }, CheckSilence = $User.HTML5 ? function(a) {
-        var b = a.checked ? 1 : 0;
-        b != oS.Silence && (addCookie("JSPVZSilence", oS.Silence = b), b ? AllAudioMuted() : AllAudioMuteCanceled())
-    } : function(a) {
-        var b = a.checked ? 1 : 0;
-        b != oS.Silence && (addCookie("JSPVZSilence", oS.Silence = b), b ? PauseMusic() : NewMusic(oS.StartGameMusic))
-    };
+    var a;
+    for (a in oAudio) {
+        oAudio[a].muted = true
+    }
+}, AllAudioMuteCanceled = function() {
+    var a;
+    for (a in oAudio) {
+        oAudio[a].muted = false
+    }
+}, CheckSilence = $User.HTML5 ? function(a) {
+    var b = a.checked ? 1 : 0;
+    b != oS.Silence && (addCookie("JSPVZSilence", oS.Silence = b), b ? AllAudioMuted() : AllAudioMuteCanceled())
+} : function(a) {
+    var b = a.checked ? 1 : 0;
+    b != oS.Silence && (addCookie("JSPVZSilence", oS.Silence = b), b ? PauseMusic() : NewMusic(oS.StartGameMusic))
+};
