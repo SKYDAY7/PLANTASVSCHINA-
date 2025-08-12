@@ -1,11 +1,41 @@
-﻿<html>
+<!DOCTYPE html>
+<html>
 <head>
     <title>NewPlantsVS.ZombiesJs | Jiangnan Game | JiangNanGame</title>
     <link rel="stylesheet" href="UI.css">
-    <body id="dBody" topmargin="0" leftmargin="0" oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Estilos padrão para o container do iframe (PC) */
+        #fRiddleAlreadyCreateGameContainer {
+            border: 1px solid #000;
+            height: 440px; /* Altura para PC */
+            width: 100%;
+            background: #fafafa;
+        }
+
+        /* Estilos para Tablet */
+        @media (max-width: 1024px) and (min-width: 768px) {
+            #fRiddleAlreadyCreateGameContainer {
+                height: 350px; /* Altura para Tablet */
+            }
+        }
+
+        /* Estilos para Celular */
+        @media (max-width: 767px) {
+            #fRiddleAlreadyCreateGameContainer {
+                height: 250px; /* Altura para Celular */
+            }
+        }
+
+        #fRiddleAlreadyCreateGame {
+            height: 100%;
+            width: 100%;
+            border: 0;
+        }
+    </style>
 </head>
-<body>
+<body id="dBody" topmargin="0" leftmargin="0" oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
    <div id="preloader">
 	    <div id="status" class="WindowFrame"></div>
     </div>
@@ -41,7 +71,7 @@
 		<div class="mini" onmouseover="this.style.backgroundPosition='bottom';" onmouseout="this.style.backgroundPosition='top'" onclick="ShowMiniGame()"></div>
 		<div style="position:absolute;width:289px;height:127px;left:480px;top:307px;background:url(images/interface/SelectorScreen_Shadow_Challenge.png)"></div>
 		<div class="riddle" onmouseover="this.style.backgroundPosition='bottom';" onmouseout="this.style.backgroundPosition='top'" onclick="ShowRiddleGame()"></div>
-		<div class="Sunflower_trophy"><script>document.write('<img onclick="PlayAudio(\'buttonclick\');alert(\'New Plants vs Zombies JS\\nOriginal: lonelystar\\nDeveloped by: Jiangnan Game Development\\nDevelopment Team: PAK Sunflower (Programming & Level Design) Crazy Sunshine Bean (Art Director & Design)\\nTechnical Support: Mr_KhrisTele\\nImage & Music Copyright: PopCap, partially collected from the internet\\nSpecial Thanks: Colorful Hope, 15574587513sh, Chen Sixing King, Xiao Lan Jun, 56743x, Xu Hao, Forty-two fourtwo and all internal beta testers in the Game Development Society\\nThanks to Communities: pvz2js, pvz2pak, pvz2 Material Bar, pvz2 Research Department\')" title="Credits" alt="3" src="images/interface/Sunflower_trophy32.png">')</script></div>
+		<div class="Sunflower_trophy"><script>document.write('<img onclick="PlayAudio(\'buttonclick\');alert(\'New Plants vs. Zombies JS\\nOriginal Author: lonelystar\\nProduction Unit: Jiangnan Game Development Club\\nDevelopers: PAK Sunflower (Programming & Level Design), Crazy Sun Bean (Art Direction & Design)\\nTechnical Support: Mr_KhrisTele\\nImage and Music Copyright: PopCap, parts collected from the internet\\nAcknowledgements & Thanks: 彩色奢望, 15574587513sh, 陈思行大王, 筱岚君, 56743x, 徐昊, 四二fourtwo and all the members who participated in the internal testing at the game development club\\nThanks to Organizations: pvz2js, pvz2pak, pvz2 material bar, pvz2 scientific research department\')" title="Producer" alt="3" src="images/interface/Sunflower_trophy32.png">')</script></div>
 		<div class="handbook" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="ViewHandBook()"></div>
 		<div id="ZombieHand"></div>
 		<div id="dNameDiv0">
@@ -68,15 +98,15 @@
 			<div id="dOptionsMenu">
 				<div class="OMd0">
 					<div class="OMd1">
-						<div><input type="checkbox" id="cAutoSun" value="1" onchange="CheckAutoSun(this)"> <label for="cAutoSun" id="lAutoSun">Auto Collect Sun</label></div>
-						<div><input type="checkbox" id="cSilence" value="1"> <label for="cSilence" id="lSilence">Mute Sound</label></div>
+						<div><input type="checkbox" id="cAutoSun" value="1" onchange="CheckAutoSun(this)"> <label for="cAutoSun" id="lAutoSun">Auto-collect Sun</label></div>
+						<div><input type="checkbox" id="cSilence" value="1"> <label for="cSilence" id="lSilence">Mute</label></div>
 					</div>
 				</div>
-				<div class="BigLevel button" onclick="ShowLevel()">Level Select</div>
-				<div class="BigLevel button" onclick="ShowSpeed()">Game Speed</div>
+				<div class="BigLevel button" onclick="ShowLevel()">Select Level</div>
+				<div class="BigLevel button" onclick="ShowSpeed()">Adjust Speed</div>
 				<div class="BigLevel button" onclick="ViewHandBook()">View Almanac</div>
 				<div class="BigLevel button" onclick="SelectModal(oS.Lvl)">Restart Level</div>
-				<div class="BigLevel button" onclick="SelectModal(0);SetBlock($('dSurface'),$('iSurfaceBackground'));">Return to Menu</div>
+				<div class="BigLevel button" onclick="SelectModal(0);SetBlock($('dSurface'),$('iSurfaceBackground'));">Back to Menu</div>
 				<div class="OptionsMenuButton" style="margin-top:20px" onmousedown="OptionsMenuDown(this,$('sOptionsMenu'))" onmouseup="OptionsMenuUP(this,$('sOptionsMenu'));HiddenOptions();CheckAutoSun($('cAutoSun'));CheckSilence($('cSilence'))"><span id="sOptionsMenu" class="OptionsMenuButtonSpan">Continue Game</span></div>
 			</div>
 <script>
@@ -123,7 +153,7 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 				</div>
 			</div>
 			<div class="list">
-				<div class="title">Eastern Dragon Palace</div>
+				<div class="title">East Sea Dragon Palace</div>
 				<div class="icon">
 					<img class="img1" style="clip:rect(0,244px,auto,183px);left:-167px" border="0" src="images/interface/Almanac_Ground.jpg" width="366" height="61"></td>
 					<img class="img2" border="0" src="images/interface/Almanac_ZombieWindow2.png" width="76" height="76"></p>
@@ -133,7 +163,7 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 				</div>
 			</div>
 			<div class="list">
-				<div class="title">Jiaxing Watertown</div>
+				<div class="title">Jiaxing Water Town</div>
 				<div class="icon">
 					<img class="img1" style="clip:rect(0,61px,auto,0);left:16px" border="0" src="images/interface/jiaxing.png" width="366" height="61"></td>
 					<img class="img2" border="0" src="images/interface/Almanac_ZombieWindow2.png" width="76" height="76"></p>
@@ -146,26 +176,26 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 		</div>
 		
 		<div id="dMiniSmallContainer" class="TitleSmallContainer Challenge_Background">
-			<div id="dMiniSmallTitle">China Pavilion - Dave's Journey to China</div>
+			<div id="dMiniSmallTitle">China Pavilion - Dave's Trip to China</div>
 			<div id="dMini0">
 				<table cellspacing="10" width="100%">
 				<script>
 					(function(){
-						var ar=['100','First Entry to China','wall0.png',
+						var ar=['100','First Entry into China','wall0.png',
 						'101','Assassination Mission','wall1.png',
 						'102','Nightfall','wall2.png',
-						'103','Breaking Through','wall3.png',
+						'103','Breakout','wall3.png',
 						'104','Ancient Water Fortress','zhi.png',
 						'105','Water Sports','zhi1.png',
 						'106','Graveyard Village','bai.png',
 						'107','Ghostly Night','bai1.png',
 						'108','Foot of the Volcano','huo.png',
-						'109','Adding Fuel to Fire','huo1.png',
-						'110','Demon King Palace','wang.png',
-						'111','Zombie Swarm Siege','wang0.png',
-						'112','Final Battle with Qin Emperor','wang1.png',
-						'FB','Dungeon - Fierce Battle at the Pass','FB.png',
-						'WJY','Dungeon - Meeting with Student Jiang Yi','WJY.png'],
+						'109','Adding Fuel to the Fire','huo1.png',
+						'110','Demon King\'s Palace','wang.png',
+						'111','Zombie Horde Annihilation','wang0.png',
+						'112','Final Battle with Qin Shi Huang','wang1.png',
+						'FB','Side Quest - Guan\'kou Fierce Battle','FB.png',
+						'WJY','Side Quest - Meeting with Classmate Jiang Yi','WJY.png'],
 						v,i=0,n,l=ar.length,s='';
 						for(n=0;n<l;n+=3){
 							i%5==0&&(s+='<tr>');
@@ -176,7 +206,7 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 							):++i;
 						}
 						if(i!=0){
-							while(--i)s+='<td>　</td>';
+							while(--i)s+='<td>&nbsp;</td>';
 							s+='</tr>';
 						}
 						document.write(s)
@@ -195,19 +225,19 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 					(function(){
 						var ar=['NutBowling','Nut Bowling','baolingqiu.png',
 						'GuanXin','Stargazing','GuanXin.png',
-						'yy','Eye for an Eye','yy.png',
-						'ZombieGames','Zombie Olympics','woxinfeixiang.png',
-						'yicixingxiaofei','Disposable Consumption','yicixingxiaofei.gif',
-						'kaotianchifan','Rely on Heaven for Food','kaotianchifan.png',
-						'pinjizhidi','Three Lane Defense','pinjizhidi.png',
-					                'bpsyc','Puppet Market','bpsyc.png',
-						'fmdzz','Three Column Defense','fmdzz.png',
+						'yy','An Eye for an Eye','yy.png',
+						'ZombieGames','Zombie Games','woxinfeixiang.png',
+						'yicixingxiaofei','Disposable','yicixingxiaofei.gif',
+						'kaotianchifan','Living off the Land','kaotianchifan.png',
+						'pinjizhidi','Three-lane Defense','pinjizhidi.png',
+					    'bpsyc','Jack-in-the-Box Market','bpsyc.png',
+						'fmdzz','Three-column Defense','fmdzz.png',
 						'ydbs','Not One Less','ten.png',
 						'KongXi','Air Raid','KongXi.png',
 						'YXZZ','Invisible Battle','YXZZ.png',
-						'xjsdmf','Little Zombie Big Trouble','sm.png',
+						'xjsdmf','Little Zombie, Big Trouble','sm.png',
 						'QRWX','All Day Long','QRWX.png',
-                                                                                                '150','Evergreen Tower','mota.png'],
+                        '150','Evergreen Tower','mota.png'],
 						v,i=0,n,l=ar.length,s='';
 						for(n=0;n<l;n+=3){
 							i%5==0&&(s+='<tr>');
@@ -218,7 +248,7 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 							):++i;
 						}
 						if(i!=0){
-							while(--i)s+='<td>　</td>';
+							while(--i)s+='<td>&nbsp;</td>';
 							s+='</tr>';
 						}
 						document.write(s)
@@ -228,27 +258,27 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 				<div class="button" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'"  onclick="HiddenMiniGame()">Close</div>
 				</div>
 
-			<!--Single player interface deprecated, do not modify without special need-->
+			<!--Single player interface is obsolete, do not touch unless necessary-->
 			<div id="dRiddle0">
 				<div class="button" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'"  onclick="ReturnRiddleInx()">Puzzle Mode Index</div>
 			</div>
-			<!--Battle interface deprecated, do not modify without special need-->
+			<!--Versus interface is obsolete, do not touch unless necessary-->
 			<div id="dRiddle1">
 				<div style="position:relative;width:94%;font-size:12px;margin-top:10px;margin-left:auto;margin-right:auto;color:#000">
 					<button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(0)">All Games</button> 
-					<button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(1)">My Created</button> 
-					<button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(2)">I Played</button>&nbsp;&nbsp;&nbsp;
+					<button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(1)">Created by Me</button> 
+					<button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(2)">Played by Me</button>&nbsp;&nbsp;&nbsp;
 					<input type=text id="tRiddleID" size="1"><button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(3,$('tRiddleID').value)">Search by ID</button>&nbsp;&nbsp;&nbsp;
 					<input type=text id="tRiddleUserName" size="3"><button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(4,$('tRiddleUserName').value)">Search by Creator</button>&nbsp;&nbsp;&nbsp;
 					<input type=text id="tRiddleTitle" size="3"><button class="jhp" style="height:23px" onclick="window.frames['fRiddleAlreadyCreateGame'].SearchLvl(5,$('tRiddleTitle').value)">Search by Title</button>
-					<div style="border:1px solid #000;height:440px;width:100%;background:#fafafa">
-						<iframe name="fRiddleAlreadyCreateGame" id="fRiddleAlreadyCreateGame" marginwidth="1" marginheight="1" height="100%" width="100%" scrolling="no" border="0" frameborder="0"></iframe>
+					<div id="fRiddleAlreadyCreateGameContainer">
+						<iframe name="fRiddleAlreadyCreateGame" id="fRiddleAlreadyCreateGame" marginwidth="1" marginheight="1" scrolling="no" frameborder="0"></iframe>
 					</div>
 				</div>
-				<div class="button" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'"  onclick="ReturnRiddleInx()">Rebellion Mode Index</div>
-				<div class="button" style="left:220px" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'"  onclick="if($User.Visitor.UserName!='Guest'||confirm('Guests can only experience the creation feature without saving\nPlease use a registered user to save your creativity!'))SelectModal('ImZombieCreateGame')">Create New Level</div>
+				<div class="button" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'"  onclick="ReturnRiddleInx()">Challenge Mode Index</div>
+				<div class="button" style="left:220px" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'"  onclick="if($User.Visitor.UserName!='游客'||confirm('Visitors can only try the creation feature but cannot save.\\nPlease use a registered account to save your creations!'))SelectModal('ImZombieCreateGame')">Create New Level</div>
 			</div>
-			<div id="dRiddleClose" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="HiddenRiddleGame()">Close&nbsp;</div>				
+			<div id="dRiddleClose" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="HiddenRiddleGame()">Close</div>				
 		</div>
 	</div>
     </div>
@@ -256,7 +286,7 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 	<div id="tGround"></div>
 	<div id="dCardList"></div>
 	<div id="dZombie"></div>
-	<div id="bShowHandBook" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="ViewHandBook()">Almanac&nbsp;</div>
+	<div id="bShowHandBook" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="ViewHandBook()">Almanac</div>
 	<div id="dSelectCard">
 		<div class="title"></div>
 		<div id="dPCard"></div>
@@ -291,7 +321,7 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 			<input class="button" type="button" value="View Zombies" name="btnViewZombie" id="btnViewZombie" onclick="InitHandBookZCard()">
 		</div>
 	</div>
-	<div class="close" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="CloseHandBook()">Close&nbsp;</div>
+	<div class="close" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="CloseHandBook()">Close</div>
     </div>
     <div id="dHandBookPZ" class="WindowFrame Almanac_PlantBack">
 	<div id="dHandBookP">
@@ -319,11 +349,11 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 	</div>
 	<div class="dButton">
 		<div class="button1" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="ReturnHandBookInx()">Almanac Index</div>
-		<div class="button2" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="CloseHandBook()">Close&nbsp;</div>
+		<div class="button2" onmouseover="this.style.backgroundPosition='bottom'" onmouseout="this.style.backgroundPosition='top'" onclick="CloseHandBook()">Close</div>
 	</div>
     </div>
     <div id="dNewPlant">
-	<div id="dNewPlantTitle">You've got a new plant!</div>
+	<div id="dNewPlantTitle">You got a new plant!</div>
 	<div class="card">
 		<img id="iNewPlantCard" border="0">
 	</div>
@@ -339,15 +369,15 @@ LvlList=function(BLvl,SLvl1,SLvl2){
 	<script>document.write('<a style="margin-left:50px;cursor:pointer;color:#FF0;font-size:15px;text-decoration:none;font-weight:bold" target="_blank" ></a>');</script>
     </div>
     <div id="dSpeedContainer">
-	<div class="title">By popular request, we present the game speed adjustment feature</div>
-	<div class="dSpeed" title="Click on a speed to select soft acceleration">
+	<div class="title">By popular demand, a game speed adjustment feature has been introduced</div>
+	<div class="dSpeed" title="Click a speed to choose soft acceleration">
 		<div class="dS1">Click on the corresponding speed</div>
-		<div class="dS2"><div onclick="CSpeed(1,20,.5)">1/2<br><br>┕━</div><div onclick="CSpeed(1,10,1)">Normal<br><br>━┻━</div><div onclick="CSpeed(2,10,2)">2x<br><br>━┻━</div><div onclick="CSpeed(5,10,5)">5x<br><br>━┻━</div><div onclick="CSpeed(5,5,10)">10x<br><br>━┛</div></div>
+		<div class="dS2"><div onclick="CSpeed(1,20,.5)">1/2<br><br>┕━</div><div onclick="CSpeed(1,10,1)">Normal Speed<br><br>━┻━</div><div onclick="CSpeed(2,10,2)">2<br><br>━┻━</div><div onclick="CSpeed(5,10,5)">5<br><br>━┻━</div><div onclick="CSpeed(5,5,10)">10<br><br>━┛</div></div>
 	</div>
-	<div class="nowspeed">Current game speed: <span id="dDisplaySpeed">1</span>x speed</div>
-	<div class="content"><span>&nbsp;&nbsp;&nbsp; Speed Instructions</span>: Under ideal conditions, the game provides speed adjustment from <font color="#FFFF00">1/2x speed to 10x speed</font>. However, the speed effect depends on your browser and computer. For example, don't expect IE6 browser to reach 10x speed even on the best computer.<br>&nbsp;&nbsp;&nbsp; After speed adjustment, the visual display may occasionally feel a bit choppy, and at higher speeds some browsers may not achieve the acceleration effect or only maintain high speed for a short time before slowing down.<br>&nbsp;&nbsp;&nbsp; <span style="color:#FF0"><b>Finally, we strongly recommend using IE9, Chrome, Firefox, Opera browsers, which will let you experience machine gun feeling with Peashooter!<br>&nbsp;&nbsp;&nbsp; Disclaimer: Due to browser and computer limitations, this speed adjustment does not guarantee achieving the selected speed effect!</b></span></div>
+	<div class="nowspeed">Current game speed:<span id="dDisplaySpeed">1</span>x</div>
+	<div class="content"><span>&nbsp;&nbsp;&nbsp; Speed Adjustment Instructions</span>: Ideally, the game provides speed adjustments from <font color="#FFFF00">1/2x to 10x</font>. However, the effect depends on your browser and computer. For example, don't expect 10x speed on IE6, even with a good computer.<br>&nbsp;&nbsp;&nbsp; After adjusting the speed, the screen may occasionally stutter. At higher speeds, some browsers may not achieve the acceleration effect or may only accelerate for a short time before slowing down.<br>&nbsp;&nbsp;&nbsp; <span style="color:#FF0"><b>We strongly recommend using IE9, Chrome, Firefox, or Opera browsers to experience a Peashooter with the feel of a machine gun!<br>&nbsp;&nbsp;&nbsp; Disclaimer: Due to browser and computer limitations, this speed adjustment does not guarantee that the selected speed will be achieved!</b></span></div>
 	<br>
-	<div><input type=button value="Return to Game" onclick="HiddenSpeed()">&nbsp;&nbsp; <input type=button value="Restore Normal Speed" onclick="CSpeed(1,10,1)"></div>
+	<div><input type=button value="Back to Game" onclick="HiddenSpeed()">&nbsp;&nbsp; <input type=button value="Restore Normal Speed" onclick="CSpeed(1,10,1)"></div>
     </div>
     <script>
     $User.Client.PC&&$User.HTTP?( 
@@ -359,7 +389,93 @@ LvlList=function(BLvl,SLvl1,SLvl2){
     </script>
     <script  src="js/CPlants.js"></script>
     <script  src="js/CZombie.js"></script>
-    <div style="display:none"><script src="http://s4.cnzz.com/z_stat.php?id=1256097379&web_id=1256097379" language="JavaScript"></script></div>
-     <!--This webpage is from Jiangnan Game || pvzweb.usa3v.net-->
+    
+    <!-- SCRIPT CUSTOMIZADO: COMUNICAÇÃO E INÍCIO AUTOMÁTICO -->
+    <script>
+    window.addEventListener('load', () => {
+
+        // --- PARTE 1: LÓGICA DE COMUNICAÇÃO (postMessage) ---
+        function sendMessage(message) {
+            if (window.self !== window.top) { // Garante que está dentro de um iframe
+                window.parent.postMessage(message, '*');
+            }
+        }
+
+        const originalStartAdventure = window.StartAdventure;
+        if (typeof originalStartAdventure === 'function') {
+            window.StartAdventure = function(...args) {
+                const result = originalStartAdventure.apply(this, args);
+                sendMessage({ event: 'matchStart', level: args[0] || '1' });
+                return result;
+            };
+        }
+
+        const originalSelectModal = window.SelectModal;
+        if (typeof originalSelectModal === 'function') {
+            window.SelectModal = function(...args) {
+                const result = originalSelectModal.apply(this, args);
+                if (args[0] && args[0] !== 0) {
+                     sendMessage({ event: 'matchStart', level: args[0] });
+                }
+                return result;
+            };
+        }
+
+        const sunElement = document.getElementById('sSunNum');
+        if (sunElement) {
+            const sunObserver = new MutationObserver(() => {
+                const newSunValue = parseInt(sunElement.innerText, 10);
+                if (!isNaN(newSunValue)) {
+                   sendMessage({ event: 'sunCollected', sunTotal: newSunValue });
+                }
+            });
+            sunObserver.observe(sunElement, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+        }
+        
+        const zombieContainer = document.getElementById('dZombie');
+        if (zombieContainer) {
+            const zombieObserver = new MutationObserver((mutationsList) => {
+                for (const mutation of mutationsList) {
+                    if (mutation.removedNodes.length > 0) {
+                        sendMessage({ event: 'zombieDied' });
+                        break; 
+                    }
+                }
+            });
+            zombieObserver.observe(zombieContainer, { childList: true });
+        }
+
+        sendMessage({ event: 'gameReady' });
+
+
+        // --- PARTE 2: [CORRIGIDO] INÍCIO AUTOMÁTICO NO NÍVEL 1 ---
+        // Adicionamos um pequeno atraso para garantir que o motor do jogo esteja 100% inicializado
+        // antes de tentarmos carregar o nível 1. Isso evita o erro do "mapa vazio".
+        setTimeout(function() {
+            try {
+                if (typeof StartAdventure === 'function') {
+                    // Esconde o menu principal antes de iniciar a aventura para uma transição mais suave
+                    const mainMenu = document.getElementById('dSurface');
+                    if(mainMenu) mainMenu.style.display = 'none';
+
+                    StartAdventure(1);
+                } else {
+                    console.error("Função StartAdventure() não encontrada.");
+                }
+            } catch (error) {
+                console.error("Erro ao tentar iniciar o nível 1:", error);
+            }
+        }, 200); // Atraso de 200 milissegundos
+
+    });
+    </script>
+     
+     <!-- This webpage is from Jiangnan Game || pvzweb.usa3v.net -->
+     <!-- Script de rastreamento CNZZ foi removido. -->
 </body>
 </html>
+```
